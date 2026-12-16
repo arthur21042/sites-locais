@@ -139,14 +139,35 @@ Limites (aplicados no Worker, não só nas instruções dos agentes):
 - Worker só liga para `EMPRESA_TELEFONE_DONO`; o número de destino **não** vem do pedido, vem do secret.
 - Teto de gasto/alertas ligados na Twilio e no ElevenLabs.
 
-## Roteiro do vídeo de referência
+## Roteiro do vídeo de referência (Bland + Claude Code)
 
-Pendente: o usuário vai mandar um vídeo/link mostrando como alguém fez. Preencher depois com:
-- O que o vídeo usa (serviços, número, voz).
-- O que difere deste plano.
-- Passos úteis a aproveitar e o que descartar.
+Fonte: reel do Instagram (dez/2026) que mostra o Claude ligando para o celular usando a **Bland** (bland.ai). Só a legenda foi lida; o vídeo em si não foi assistido.
+
+**O que o vídeo faz:**
+1. Cria uma conta grátis na Bland, que dá créditos de teste.
+2. Conecta ao Claude Code com uma linha: `claude mcp add` apontando para `https://api.bland.ai/v1/mcp` e login na Bland (ou chave de API em variável de ambiente).
+3. Pede no chat: "ligue para o meu telefone e diga oi". O celular toca e a conversa é por voz.
+4. Usos mostrados: esperar na fila de atendimento, reservar restaurante, e o Claude ligar quando trava numa tarefa longa.
+
+**Custos (site da própria Bland, então é material de venda):** US$ 0,14/min no plano Start, sem cartão, telefone cobrado à parte. Há um plano de número próprio por US$ 9,99/mês.
+
+**Comparação com este plano:**
+- Bem mais simples: não exige Twilio, CNPJ nem Worker na Cloudflare. É o melhor caminho para um **primeiro teste**.
+- Ponto fraco: a ligação só sai **enquanto uma sessão do Claude Code está rodando**. Serve para "me liga quando o expediente terminar" ou "me liga se travar", mas não para urgência fora do expediente nem para você ligar de volta a qualquer hora. Para isso continua valendo a arquitetura ElevenLabs + Worker.
+- Não verificado: se a Bland liga para celular brasileiro, quanto custa a ligação internacional e como fica a voz em português.
+- Nesta sessão na nuvem, o host `api.bland.ai` não está liberado na rede; seria preciso liberar.
+
+**Regras que valem também aqui:**
+- Ligar só para o dono. Ligar para restaurante ou atendimento é uso pessoal do dono, e ele pede caso a caso. **Nunca ligar para leads.**
+- A chave da Bland fica só em variável de ambiente ou no login da Bland, nunca no repositório nem no chat.
+- O número do dono não fica em arquivo versionado.
+
+**Próximo passo sugerido:** teste com a Bland (conta grátis, uma ligação "diga oi" em português). Se a voz e o custo para o Brasil forem bons, ela cobre "ligar no fim do expediente". O plano ElevenLabs fica para urgência e para ligar de volta.
 
 ## Fontes
+
+- https://www.bland.ai/ai-phone-number/claude-phone-calls
+- https://www.bland.ai/blog/best-phone-call-mcp-servers-for-claude-code
 
 - ElevenLabs, preços ElevenAgents: https://elevenlabs.io/pricing/agents
 - ElevenLabs, integração nativa Twilio (importar número, entrada e saída, caller ID verificado só saída): https://elevenlabs.io/docs/eleven-agents/phone-numbers/twilio-integration/native-integration
