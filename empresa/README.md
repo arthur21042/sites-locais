@@ -71,6 +71,10 @@ Por quê: DMs automatizadas violam os termos da Meta e levam ao banimento da con
 ## O que ainda NÃO existe
 
 - **WhatsApp:** não conectado. Precisa da WhatsApp Business Cloud API (Meta), de um serviço de webhook (por exemplo um Cloudflare Worker) e de templates aprovados. Mensagens iniciadas pela empresa exigem opt-in; abordagem fria pode banir o número. Política de resposta em `.claude/agents/marketing.md`.
-- **Integração com o Jarvis (voz).**
+- **Integração com o Jarvis (voz).** A vaga da chave já está reservada: a variável de ambiente `EMPRESA_JARVIS_TOKEN`, que vai liberar o Jarvis a falar com a empresa. Ainda não existe código que a use.
+  - Gere a chave no seu próprio Windows (PowerShell), nunca aqui no chat:
+    `setx EMPRESA_JARVIS_TOKEN ([guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N"))`
+  - Na hora de conectar, mande o código do Jarvis (ou diga onde ele está), nunca o valor da chave. A conexão lê a chave da variável de ambiente.
+  - Se a chave aparecer num arquivo, num commit ou numa mensagem, gere outra.
 - **Habblaud:** site só de visualização, onde a empresa "fica" e dá para ver os agentes trabalhando. Não envia comandos aos agentes. Para mostrar o que está acontecendo, vai precisar de um registro de eventos dos setores (quem começou o quê, quando terminou). Como os dados de lá vêm de `empresa/dados/`, o site não pode ser público sem filtrar leads, vendas e mensagens.
 - **Integração de pagamento/vendas:** vendas são registradas à mão em `vendas.csv`.
