@@ -49,6 +49,8 @@
   <div class="row"><span>RECONHECIMENTO</span><span id="s-sr">—</span></div>
   <div class="row"><span>SÍNTESE DE VOZ</span><span id="s-tts">—</span></div>
   <div class="row"><span>CÉREBRO IA</span><span class="warn" id="s-ai">OFFLINE (v0)</span></div>
+  <div class="row"><span>VOZ ELEVENLABS</span><span class="warn" id="s-el">OFF</span></div>
+  <div class="row"><span>GASTO MÊS</span><span id="s-usd">—</span></div>
   <h3 style="margin-top:12px">NÍVEL DE ÁUDIO</h3><div class="bar"><i id="lvl" style="width:0"></i></div>
 </div>
 
@@ -58,9 +60,9 @@
   <div id="typed"><input id="txt" placeholder="ou digite e Enter..." autocomplete="off"><button class="mini" id="mute">VOZ: ON</button></div>
 </div>
 
-<div class="panel" id="br"><h3>COMANDOS (v0, locais)</h3>
-  “hora” · “data” · “novidades” · “quem é você” · “status” · “diga olá” · “conselho”<br><br>
-  <span class="warn">Aviso:</span> sem IA ainda. Isto testa só voz + interface.
+<div class="panel" id="br"><h3 id="br-h">COMANDOS (v0, locais)</h3>
+  <div id="br-b">“hora” · “data” · “novidades” · “quem é você” · “status” · “diga olá” · “conselho”<br><br>
+  <span class="warn">Aviso:</span> sem IA ainda. Isto testa só voz + interface.<br>Rode jarvis/server para ligar a IA.</div>
 </div>
 
 <div id="state"><span id="st">EM ESPERA</span><small id="heard"></small></div>
@@ -137,13 +139,56 @@ function pickVoice(){if(!synth)return;const v=synth.getVoices();ptVoice=v.find(x
   if(synth&&!ptVoice)$('s-tts').className='warn'}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}else $('s-tts').textContent='INDISPONÍVEL';
 let pulse;
-function speak(txt){
-  log('jv',txt);
-  if(!voiceOn||!synth){return}
+let ai={on:false,tts:false,model:''};
+let history=[];
+let ac,an,buf;               // contexto de áudio compartilhado (microfone + voz do Jarvis)
+let ttsWarned=false,curAudio=null,curSrc=null,voiceAn=null,vbuf=null,speakSeq=0;
+function ensureAC(){
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  return ac}
+function stopSpeaking(){
+  speakSeq++;
+  if(synth)synth.cancel();
+  if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+  clearInterval(pulse);
+  if(mode==='speaking'){target=0;setMode('idle')}}
+function browserSpeak(txt){
+  if(!synth){setMode('idle');return}
   synth.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';if(ptVoice)u.voice=ptVoice;u.rate=1.02;u.pitch=.9;
   u.onstart=()=>{setMode('speaking');clearInterval(pulse);pulse=setInterval(()=>{target=.25+Math.random()*.6},90)};
   u.onend=u.onerror=()=>{clearInterval(pulse);target=0;setMode('idle')};
   synth.speak(u)}
+function voiceMeter(){
+  if(!curAudio||!voiceAn)return;
+  voiceAn.getByteTimeDomainData(vbuf);let s=0;for(const v of vbuf)s+=(v-128)*(v-128);
+  const rms=Math.sqrt(s/vbuf.length)/40;
+  if(mode==='speaking')target=Math.min(1,rms*2.2);
+  requestAnimationFrame(voiceMeter)}
+async function elSpeak(txt,seq){
+  const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
+  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
+  const blob=await r.blob();
+  if(seq!==speakSeq)return;
+  const ctx=ensureAC();
+  await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,1500))]);
+  if(ctx.state!=='running')throw new Error('áudio bloqueado pelo navegador');
+  if(!voiceAn){voiceAn=ctx.createAnalyser();voiceAn.fftSize=512;vbuf=new Uint8Array(voiceAn.fftSize);voiceAn.connect(ctx.destination)}
+  const a=new Audio();a.src=URL.createObjectURL(blob);
+  const src=ctx.createMediaElementSource(a);src.connect(voiceAn);
+  curAudio=a;
+  a.onended=a.onerror=()=>{if(curAudio===a){curAudio=null;target=0;setMode('idle')}URL.revokeObjectURL(a.src);try{src.disconnect()}catch(e){}};
+  setMode('speaking');await a.play();voiceMeter()}
+function speak(txt){
+  log('jv',txt);
+  if(!voiceOn){setMode('idle');return}
+  stopSpeaking();const seq=speakSeq;
+  if(ai.tts&&ac){
+    elSpeak(txt,seq).catch(e=>{
+      if(seq!==speakSeq)return;
+      if(!ttsWarned){ttsWarned=true;log('sys','Voz ElevenLabs falhou ('+e.message+'). Usando a voz do navegador.')}
+      browserSpeak(txt)});
+  }else browserSpeak(txt)}
 
 // ---- voz: reconhecimento ----
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='';
@@ -153,12 +198,13 @@ if(!SR){$('s-sr').textContent='USE CHROME/EDGE';$('s-sr').className='warn'}else{
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('s-mic').textContent='NEGADO';$('s-mic').className='warn';log('sys','Microfone bloqueado. Libere no cadeado da barra de endereço.')}else if(e.error!=='no-speech'&&e.error!=='aborted')log('sys','Erro de voz: '+e.error)};
   rec.onend=()=>{if(listening){listening=false;finish()}}}
 
-// ---- microfone (só para a onda reagir) ----
-let ac,an,buf;
+// ---- microfone (só para a onda reagir; o AudioContext é compartilhado, declarado acima) ----
+let micReady=false;
 async function initMic(){
-  if(ac)return;
+  ensureAC();
+  if(micReady)return;
   try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
-    ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(s).connect(an);buf=new Uint8Array(an.fftSize);
+    micReady=true;an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(s).connect(an);buf=new Uint8Array(an.fftSize);
     $('s-mic').textContent='OK';meter()}catch(e){$('s-mic').textContent='NEGADO';$('s-mic').className='warn';log('sys','Sem acesso ao microfone: '+e.name)}}
 function meter(){if(an){an.getByteTimeDomainData(buf);let s=0;for(const v of buf)s+=(v-128)*(v-128);const rms=Math.sqrt(s/buf.length)/40;
   if(mode==='listening')target=Math.min(1,rms*2);$('lvl').style.width=Math.min(100,rms*140)+'%'}requestAnimationFrame(meter)}
@@ -166,7 +212,7 @@ function meter(){if(an){an.getByteTimeDomainData(buf);let s=0;for(const v of buf
 let listening=false;
 async function startListen(){
   if(listening||mode==='thinking')return;
-  if(synth)synth.cancel();
+  stopSpeaking();
   await initMic();
   if(!rec){log('sys','Este navegador não tem reconhecimento de voz. Use Chrome ou Edge, ou digite.');return}
   heard='';$('heard').textContent='';listening=true;setMode('listening');try{rec.start()}catch(e){}}
@@ -178,8 +224,8 @@ const conselhos=[
  'Antes de construir mais coisas, defina qual é o primeiro cliente do site. Hoje o repositório tem mais ferramentas do que produto.',
  'Você instalou centenas de skills e o site continua vazio. O gargalo não é ferramenta, é decidir o que entregar primeiro.',
  'Tarefas que você repete toda semana são as que valem automatizar. Me diga as três primeiras e eu parto delas.'];
-function handle(q){
-  log('me',q);setMode('thinking');
+function localHandle(q,quiet){
+  if(!quiet)log('me',q);setMode('thinking');
   const n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   setTimeout(()=>{
     let r;
@@ -194,17 +240,51 @@ function handle(q){
     speak(r);if(!voiceOn||!synth)setMode('idle')
   },500)}
 
+async function handle(q){
+  ensureAC();stopSpeaking();
+  if(!ai.on)return localHandle(q);
+  if(/^\s*limpar\s*[.!]?\s*$/i.test(q)){log('me',q);history=[];log('sys','Conversa apagada.');setMode('idle');return}
+  log('me',q);setMode('thinking');
+  history.push({role:'user',content:q});
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    history.push({role:'assistant',content:j.text});
+    if(history.length>40)history=history.slice(-40);
+    speak(j.text);
+    if(!voiceOn)setMode('idle');
+    refreshStatus();
+  }catch(e){
+    history.pop();
+    log('sys','Erro da IA: '+e.message+'. Usando comandos locais.');
+    localHandle(q,true);
+  }}
+
 // ---- controles ----
 const ptt=$('ptt');
-ptt.addEventListener('pointerdown',e=>{e.preventDefault();startListen()});
+ptt.addEventListener('pointerdown',e=>{e.preventDefault();ensureAC();startListen()});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>ptt.addEventListener(ev,stopListen));
-addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement!==$('txt')&&!e.repeat){e.preventDefault();startListen()}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement!==$('txt')&&!e.repeat){e.preventDefault();ensureAC();startListen()}});
 addEventListener('keyup',e=>{if(e.code==='Space'&&document.activeElement!==$('txt')){e.preventDefault();stopListen()}});
-$('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){const v=e.target.value;e.target.value='';handle(v)}});
-$('mute').onclick=()=>{voiceOn=!voiceOn;$('mute').textContent='VOZ: '+(voiceOn?'ON':'OFF');if(!voiceOn&&synth)synth.cancel()};
+$('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){ensureAC();const v=e.target.value;e.target.value='';handle(v)}});
+$('mute').onclick=()=>{voiceOn=!voiceOn;$('mute').textContent='VOZ: '+(voiceOn?'ON':'OFF');if(!voiceOn)stopSpeaking()};
+
+// ---- status do servidor (só quando servido por http) ----
+function renderStatus(){
+  const a=$('s-ai');a.textContent=ai.on?'ONLINE ('+ai.model+')':'OFFLINE (v0)';a.className=ai.on?'':'warn';
+  const e=$('s-el');e.textContent=ai.tts?'ON':'OFF';e.className=ai.tts?'':'warn';
+  $('s-usd').textContent=(ai.on||ai.tts)?'US$ '+ai.spent.toFixed(2)+' / '+ai.cap:'—';
+  $('br-h').textContent=ai.on?'COMANDOS':'COMANDOS (v0, locais)';
+  if(ai.on)$('br-b').innerHTML="Fale naturalmente. 'limpar' apaga a conversa.";}
+ai.spent=0;ai.cap=0;
+async function refreshStatus(){
+  if(!/^http/.test(location.protocol))return false;
+  try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)return false;const j=await r.json();
+    ai={on:!!j.ai,tts:!!j.tts,model:j.model||'',spent:j.spentUsd||0,cap:j.capUsd||0};renderStatus();return true}catch(e){return false}}
 
 log('sys','Interface iniciada. Segure ESPAÇO (ou o botão) e fale.');
-setTimeout(()=>speak('Jarvis online. Versão de teste.'),400);
+refreshStatus().then(()=>{setTimeout(()=>speak(ai.on?'Jarvis online.':'Jarvis online. Versão de teste.'),400)});
 })();
 </script>
 </body>

@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor local do Jarvis: Claude como cérebro e ElevenLabs como voz.",
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.21.0" }
+}

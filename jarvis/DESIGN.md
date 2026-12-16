@@ -64,3 +64,11 @@ Você é o conselheiro do usuário. Seu valor está em dizer o que ele precisa o
 - Como chamar: `/jarvis novidades`, ou pedir "use o jarvis para avaliar esta ideia". O Claude Code carrega agentes ao iniciar a sessão; reinicie se ele não aparecer.
 - Lista das 3 primeiras tarefas a automatizar.
 - Limite mensal de gasto com API.
+
+## Fase 2 (implementada): cérebro + voz
+- `jarvis/server/`: servidor local em Node (sem framework), escuta só em 127.0.0.1:3737. Serve a interface, chama o Claude (`/api/chat`) e o ElevenLabs (`/api/tts`).
+- Chaves só em variáveis de ambiente (`ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`). Nada no repositório nem no navegador.
+- Trava de gasto mensal estimada (`JARVIS_MAX_USD`, padrão US$ 10), gravada em `usage.json` (ignorado pelo Git). É estimativa; o limite rígido fica nos painéis da Anthropic e do ElevenLabs.
+- A interface detecta o servidor por `/api/status`. Sem servidor (arquivo aberto direto), segue no modo offline com comandos locais e voz do navegador.
+- O Jarvis conversa e aconselha com contexto somente leitura do Git. Ainda não executa ações (isso é a fase 4, em nível 2).
+- Como rodar: ver `jarvis/server/README.md`.
