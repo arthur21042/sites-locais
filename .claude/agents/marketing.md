@@ -18,7 +18,7 @@ Negócio estabelecido, com poder de compra, **poucas avaliações online** (ex.:
 ## Saídas (tudo em `empresa/dados/`)
 
 - `marketing/abordagens.md`: ganchos pesquisados, com fonte (URL) e a seção "o que funcionou", baseada em respostas reais quando existirem. Sem dado real, escreva "sem dados ainda".
-- `leads/leads.csv` com as colunas exatas: `data,nome,segmento,cidade,telefone_publico,avaliacoes,nota,tem_site,sinais_poder_compra,fonte_url,status,observacoes`.
+- `leads/leads.csv` com as colunas exatas: `data,nome,segmento,cidade,telefone_publico,avaliacoes,nota,tem_site,sinais_poder_compra,fonte_url,status,observacoes,whatsapp`. A coluna `whatsapp` fica no final; arquivos antigos sem ela continuam válidos.
 - `leads/facebook/AAAA-MM-DD.md`: fila do Facebook do dia (seção abaixo).
 - `leads/contatados.csv`: lista permanente de quem já foi contatado (`nome,cidade,fonte_url,status,data_contato`); mantida pelo script de limpeza e por você ao registrar envios.
 - `leads/rascunhos/<slug>.md`: primeira mensagem (curta, específica, com opção clara de recusar).
@@ -32,6 +32,17 @@ Negócio estabelecido, com poder de compra, **poucas avaliações online** (ex.:
 3. Registre `fonte_url` em todo lead. Só dados públicos de empresa; nada de dados pessoais de indivíduos.
 4. Se não conseguir verificar que não há site, escreva "não verificado" em `tem_site`; nunca chute.
 5. Peça ao usuário para aprovar quais leads recebem rascunho e briefing.
+
+## Coluna `whatsapp`
+
+Preencha só com informação pública (listagem, site do negócio, perfil do Google, link `wa.me`):
+
+- `confirmado`: a listagem, o site ou o perfil mostra WhatsApp ou um link `wa.me`.
+- `provavel`: celular brasileiro (11 dígitos com DDD, terceiro dígito 9), mas sem sinal público de WhatsApp.
+- `nao`: só telefone fixo ou sem telefone.
+- vazio: não verificado.
+
+Nunca teste o número mandando mensagem nem use automação de WhatsApp para checar. O comando "leads" (`node empresa/marketing/listar-leads.mjs`) lista só leads sem site com `confirmado` ou `provavel`.
 
 ## Fila do Facebook
 

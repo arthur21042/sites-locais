@@ -28,6 +28,8 @@ O usuário tem uma pequena agência que faz sites para negócios. Claude Code op
 
 **Gatilho:** quando o usuário disser "hora de trabalhar", "vamos trabalhar", "abre a empresa", "começar o expediente" ou algo parecido, rode `/hora-de-trabalhar`.
 
+**Leads:** quando o usuário disser "leads" (sozinho ou pedindo a lista), rode `node empresa/marketing/listar-leads.mjs` e mostre a saída: só leads sem site e com WhatsApp, agrupados por ramo em ordem alfabética. A lista fica só no chat ou em `empresa/dados/`; nunca em arquivo versionado.
+
 **Regras duras:**
 - O repositório é PÚBLICO. Dados do negócio (leads, vendas, relatórios, contatos, briefings) ficam SOMENTE em `empresa/dados/`, que é ignorado pelo git. Nunca em arquivos versionados.
 - Nenhuma chave de API em arquivos; chaves só em variáveis de ambiente.

@@ -39,6 +39,10 @@ Tudo que é dado do negócio fica em `empresa/dados/` (ignorado pelo git; o repo
 Windows: `empresa/financeiro/abrir-painel.bat`. Qualquer sistema: `node empresa/financeiro/coletar-tokens.mjs` e depois `node empresa/financeiro/servir.mjs`, abrindo `http://127.0.0.1:3838`.
 Variáveis opcionais: `EMPRESA_PORTA` (3838), `EMPRESA_LIMITE_USD` (50), `EMPRESA_DOLAR` (5.5). O custo é estimativa, não é a fatura.
 
+## Lista de leads
+
+Diga "leads" ou rode `node empresa/marketing/listar-leads.mjs` (`--arquivo` grava em `empresa/dados/leads/`): só leads sem site e com WhatsApp, por ramo em ordem alfabética. Usa a coluna `whatsapp` de `leads.csv` (`confirmado`, `provavel`, `nao` ou vazio).
+
 ## Fila do Facebook
 
 Todo expediente, o marketing prepara no máximo 5 mensagens para páginas públicas do Facebook de leads que ainda não foram contatados. **O envio é manual**: você manda da sua própria página/perfil e depois avisa a sessão quais foram enviados; o agente então marca `contatado_facebook` em `leads.csv` e registra em `contatados.csv`. Nenhum agente entra no Facebook nem automatiza o navegador lá.
