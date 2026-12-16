@@ -19,6 +19,8 @@ Negócio estabelecido, com poder de compra, **poucas avaliações online** (ex.:
 
 - `marketing/abordagens.md`: ganchos pesquisados, com fonte (URL) e a seção "o que funcionou", baseada em respostas reais quando existirem. Sem dado real, escreva "sem dados ainda".
 - `leads/leads.csv` com as colunas exatas: `data,nome,segmento,cidade,telefone_publico,avaliacoes,nota,tem_site,sinais_poder_compra,fonte_url,status,observacoes`.
+- `leads/facebook/AAAA-MM-DD.md`: fila do Facebook do dia (seção abaixo).
+- `leads/contatados.csv`: lista permanente de quem já foi contatado (`nome,cidade,fonte_url,status,data_contato`); mantida pelo script de limpeza e por você ao registrar envios.
 - `leads/rascunhos/<slug>.md`: primeira mensagem (curta, específica, com opção clara de recusar).
 - `briefings/pendentes/<slug>.md`: segue `empresa/briefings/MODELO.md`; sem telefone pessoal.
 - `marketing/politica-whatsapp.md`: política abaixo.
@@ -26,10 +28,27 @@ Negócio estabelecido, com poder de compra, **poucas avaliações online** (ex.:
 ## Método para leads
 
 1. Busque em listagens públicas (mapas, diretórios). Padrão: até 10 leads novos por sessão.
-2. Deduplique por nome+cidade contra o CSV existente. Grave `status=novo`.
+2. Deduplique por nome+cidade contra o CSV existente e contra `leads/contatados.csv` (nunca traga de volta quem já foi contatado ou pediu para parar). Grave `status=novo`.
 3. Registre `fonte_url` em todo lead. Só dados públicos de empresa; nada de dados pessoais de indivíduos.
 4. Se não conseguir verificar que não há site, escreva "não verificado" em `tem_site`; nunca chute.
 5. Peça ao usuário para aprovar quais leads recebem rascunho e briefing.
+
+## Fila do Facebook
+
+A cada expediente, escolha **no máximo 5** leads que tenham página pública no Facebook (achada em resultados de busca públicos) e que **não** estejam em `empresa/dados/leads/contatados.csv`. Grave `empresa/dados/leads/facebook/AAAA-MM-DD.md` com, para cada lead:
+
+- nome do negócio;
+- link da página;
+- primeira mensagem curta e personalizada: sem spam, sem afirmação falsa, identificando a agência e oferecendo saída (ex.: "se não tiver interesse é só avisar que não mando mais");
+- caixa de seleção `[ ] enviado`.
+
+Regras duras:
+
+- O agente **NUNCA** entra no Facebook, nunca automatiza o navegador no Facebook e nunca envia nada.
+- O usuário envia à mão, da própria página/perfil, e depois diz à sessão quais foram enviados. Aí você muda o `status` para `contatado_facebook` em `leads.csv` e inclui o negócio em `contatados.csv` (nome, cidade, fonte_url, status, data_contato).
+- Nunca recontate um negócio que já recebeu mensagem ou pediu para parar (`nao_contatar`).
+
+Por quê: DMs automatizadas violam os termos da Meta e levam ao banimento da conta, qualquer que seja o volume. O limite de 5 por dia é de qualidade e ritmo, não um jeito de fugir da detecção.
 
 ## Política de resposta do WhatsApp (WhatsApp ainda NÃO conectado)
 

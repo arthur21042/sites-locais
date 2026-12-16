@@ -25,6 +25,8 @@ Tudo que é dado do negócio fica em `empresa/dados/` (ignorado pelo git; o repo
 | Relatórios do espião | `empresa/dados/espiao/AAAA-MM-DD.md` |
 | Leads | `empresa/dados/leads/leads.csv` |
 | Rascunhos de mensagem | `empresa/dados/leads/rascunhos/` |
+| Fila do Facebook | `empresa/dados/leads/facebook/AAAA-MM-DD.md` |
+| Já contatados (guardado para sempre) | `empresa/dados/leads/contatados.csv` |
 | Briefings | `empresa/dados/briefings/pendentes/` e `feitos/` |
 | Modelo de briefing (versionado) | `empresa/briefings/MODELO.md` |
 | Vendas | `empresa/dados/vendas.csv` (modelo: `empresa/financeiro/vendas.exemplo.csv`) |
@@ -36,6 +38,21 @@ Tudo que é dado do negócio fica em `empresa/dados/` (ignorado pelo git; o repo
 
 Windows: `empresa/financeiro/abrir-painel.bat`. Qualquer sistema: `node empresa/financeiro/coletar-tokens.mjs` e depois `node empresa/financeiro/servir.mjs`, abrindo `http://127.0.0.1:3838`.
 Variáveis opcionais: `EMPRESA_PORTA` (3838), `EMPRESA_LIMITE_USD` (50), `EMPRESA_DOLAR` (5.5). O custo é estimativa, não é a fatura.
+
+## Fila do Facebook
+
+Todo expediente, o marketing prepara no máximo 5 mensagens para páginas públicas do Facebook de leads que ainda não foram contatados. **O envio é manual**: você manda da sua própria página/perfil e depois avisa a sessão quais foram enviados; o agente então marca `contatado_facebook` em `leads.csv` e registra em `contatados.csv`. Nenhum agente entra no Facebook nem automatiza o navegador lá.
+
+Por quê: DMs automatizadas violam os termos da Meta e levam ao banimento da conta, seja qual for o volume. O limite de 5 por dia é de qualidade e ritmo, não um jeito de driblar detecção. Quem já recebeu mensagem ou pediu para parar nunca é recontatado.
+
+## Retenção semanal
+
+`node empresa/gerente/limpar-leads.mjs` (o gerente roda no início do expediente; `--simular` só mostra o que sairia):
+
+- Leads com mais de 7 dias saem de `leads.csv`. Os que foram contatados (`contatado*`) ou pediram para parar (`nao_contatar`) vão antes para `contatados.csv` (`nome,cidade,fonte_url,status,data_contato`), que fica para sempre, com o mínimo de dados, para ninguém ser contatado duas vezes.
+- Arquivos com mais de 7 dias em `rascunhos/` e `facebook/` são apagados.
+- O script só mexe dentro de `empresa/dados/`.
+- Atenção: o contêiner na nuvem pode ser apagado antes disso, perdendo `empresa/dados/`. Armazenamento persistente ainda está pendente.
 
 ## Segurança
 
