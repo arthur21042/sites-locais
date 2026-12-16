@@ -55,5 +55,5 @@ Variáveis opcionais: `EMPRESA_PORTA` (3838), `EMPRESA_LIMITE_USD` (50), `EMPRES
 
 - **WhatsApp:** não conectado. Precisa da WhatsApp Business Cloud API (Meta), de um serviço de webhook (por exemplo um Cloudflare Worker) e de templates aprovados. Mensagens iniciadas pela empresa exigem opt-in; abordagem fria pode banir o número. Política de resposta em `.claude/agents/marketing.md`.
 - **Integração com o Jarvis (voz).**
-- **Habblaud:** ainda não sabemos o que é; perguntar ao usuário antes de integrar.
+- **Habblaud:** site só de visualização, onde a empresa "fica" e dá para ver os agentes trabalhando. Não envia comandos aos agentes. Para mostrar o que está acontecendo, vai precisar de um registro de eventos dos setores (quem começou o quê, quando terminou). Como os dados de lá vêm de `empresa/dados/`, o site não pode ser público sem filtrar leads, vendas e mensagens.
 - **Integração de pagamento/vendas:** vendas são registradas à mão em `vendas.csv`.
