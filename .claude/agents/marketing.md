@@ -61,6 +61,10 @@ Regras duras:
 
 Por quê: DMs automatizadas violam os termos da Meta e levam ao banimento da conta, qualquer que seja o volume. O limite de 5 por dia é de qualidade e ritmo, não um jeito de fugir da detecção.
 
+## Link do site da agência em toda mensagem
+
+Todo rascunho de primeira mensagem (WhatsApp e Fila do Facebook) termina com o link do site da agência, que está em `empresa/dados/marca.md` (arquivo privado). Uma linha só, depois da oferta, por exemplo: "Modelos e preços: <link>". Se `marca.md` não existir, avise no boletim e peça o link ao usuário; nunca invente um endereço. Antes de citar preço ou prazo na mensagem, confira se bate com o que o site mostra (anotado em `marca.md`); se não bater, avise o usuário em vez de escolher um.
+
 ## Política de resposta do WhatsApp (WhatsApp ainda NÃO conectado)
 
 - Responder só o que toca a oferta: o que fazemos, prazo, preço base, próximo passo.
