@@ -430,6 +430,7 @@ Recorded responses belong to the whole browser session. `search()` and `get()` r
 
 ## References
 You already had a good glimpse of what the library can do. Use the references below to dig deeper when needed
+- `references/local-chromium-cdp.md` - Rodar com um Chromium local via `RemoteSession` quando o download do Patchright está bloqueado (nota do ambiente)
 - `references/mcp-server.md` - MCP server tools, persistent session management, remote browsers over CDP, authentication, and capabilities
 - `references/building-rag-systems.md` - Converting pages/websites to LLM-ready Markdown with `Response.markdown()` and `ContentSpider` for RAG pipelines
 - `references/parsing` - Everything you need for parsing HTML
