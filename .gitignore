@@ -1,0 +1,12 @@
+# Dados privados da empresa (repo é público)
+empresa/dados/
+
+# Segredos
+.env
+*.env
+.env.*
+*.pem
+*.key
+
+node_modules/
+jarvis/server/usage.json
