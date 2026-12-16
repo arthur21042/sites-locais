@@ -70,6 +70,7 @@ Por quê: DMs automatizadas violam os termos da Meta e levam ao banimento da con
 
 ## O que ainda NÃO existe
 
+- **Ligações por voz para o dono** (notícias e urgências, e ligar de volta): plano em `empresa/planos/ligacoes.md`.
 - **WhatsApp:** não conectado. Precisa da WhatsApp Business Cloud API (Meta), de um serviço de webhook (por exemplo um Cloudflare Worker) e de templates aprovados. Mensagens iniciadas pela empresa exigem opt-in; abordagem fria pode banir o número. Política de resposta em `.claude/agents/marketing.md`.
 - **Integração com o Jarvis (voz).** A vaga da chave já está reservada: a variável de ambiente `EMPRESA_JARVIS_TOKEN`, que vai liberar o Jarvis a falar com a empresa. Ainda não existe código que a use.
   - Gere a chave no seu próprio Windows (PowerShell), nunca aqui no chat:
