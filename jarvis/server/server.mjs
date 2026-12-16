@@ -13,7 +13,7 @@ const INDEX_FILE = path.resolve(HERE, "..", "interface", "index.html");
 const USAGE_FILE = path.join(HERE, "usage.json");
 
 const PORT = Number(process.env.JARVIS_PORT) || 3737;
-const MODEL = process.env.JARVIS_MODEL || "claude-opus-5-5";
+const MODEL = process.env.JARVIS_MODEL || "claude-sonnet-5-5";
 const VOICE = process.env.JARVIS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb";
 const TTS_MODEL = process.env.JARVIS_TTS_MODEL || "eleven_multilingual_v2";
 const CAP_USD = Number(process.env.JARVIS_MAX_USD) || 10;
