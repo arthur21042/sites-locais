@@ -56,6 +56,11 @@ Você é o conselheiro do usuário. Seu valor está em dizer o que ele precisa o
 
 ## Pendências (precisam do usuário)
 - Chave da API da Anthropic e do ElevenLabs, guardadas como variáveis de ambiente no Windows, nunca no repositório.
-- O que é "notícias do projeto": atividade do repositório, notícias da web sobre o tema, ou outra fonte.
+- ~~O que é "notícias do projeto"~~ Definido: o andamento do trabalho, a partir do momento em que o usuário começa a trabalhar (histórico do git, arquivos alterados, pendências e riscos).
+
+## Agente separado (implementado)
+- `.claude/agents/jarvis.md`: subagente do Claude Code, só leitura (Read, Glob, Grep, Bash). Modelo `opus`, ajustável.
+- `.claude/commands/jarvis.md`: atalho `/jarvis [pergunta ou "novidades"]`.
+- Como chamar: `/jarvis novidades`, ou pedir "use o jarvis para avaliar esta ideia". O Claude Code carrega agentes ao iniciar a sessão; reinicie se ele não aparecer.
 - Lista das 3 primeiras tarefas a automatizar.
 - Limite mensal de gasto com API.
