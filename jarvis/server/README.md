@@ -27,7 +27,7 @@ Sem chaves o Jarvis ainda abre, só que no modo antigo: comandos fixos e voz do 
 
 | Variável | Padrão | Para que serve |
 |---|---|---|
-| `JARVIS_MODEL` | `claude-sonnet-5-5` | Modelo do Claude. Use `claude-opus-5-5` para respostas mais profundas (custa o dobro). |
+| `JARVIS_MODEL` | `claude-opus-5-5` | Modelo do Claude. Use `claude-sonnet-5-5` para gastar menos. |
 | `JARVIS_EFFORT` | `low` | Esforço de raciocínio (low, medium, high). Mais alto, mais lento e mais caro. |
 | `JARVIS_VOICE_ID` | `JBFqnCBsd6RMkjVDRZzb` (George) | Voz do ElevenLabs. |
 | `JARVIS_TTS_MODEL` | `eleven_multilingual_v2` | Modelo de voz do ElevenLabs. |
@@ -39,7 +39,7 @@ Use `setx NOME "valor"` e reabra o terminal, como nas chaves.
 
 ## Custos
 
-- Claude Sonnet 5.5 (padrão): US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de saída. Com `JARVIS_MODEL=claude-opus-5-5` custa o dobro (US$ 4 / US$ 20).
+- Claude Opus 5.5: US$ 4 por milhão de tokens de entrada e US$ 20 por milhão de saída. Para respostas curtas de voz, em geral centavos por dia de uso. Com `JARVIS_MODEL=claude-sonnet-5-5` fica mais barato.
 - O contador "GASTO MÊS" e o limite `JARVIS_MAX_USD` são uma estimativa feita pelo próprio servidor, não a conta real. O arquivo `usage.json` guarda o total do mês; apagar o arquivo zera o contador.
 - Defina também um limite rígido no Console da Anthropic e no painel do ElevenLabs. Esses são os que realmente protegem seu bolso.
 - Ao atingir o limite, o Jarvis recusa novas respostas e voz até o mês virar ou você aumentar `JARVIS_MAX_USD`.
