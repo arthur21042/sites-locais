@@ -30,6 +30,8 @@ O usuário tem uma pequena agência que faz sites para negócios. Claude Code op
 
 **Leads:** quando o usuário disser "leads" (sozinho ou pedindo a lista), rode `node empresa/marketing/listar-leads.mjs` e mostre a saída: só leads sem site e com WhatsApp, agrupados por ramo em ordem alfabética. A lista fica só no chat ou em `empresa/dados/`; nunca em arquivo versionado.
 
+**Roteiro:** quando o usuário disser "roteiro", mostre o conteúdo de `empresa/dados/roteiros/ligacao.md` exatamente como está, sem mudar nenhuma palavra. O arquivo é privado (fora do git); se não existir, avise que ele se perdeu e peça para o usuário mandar de novo.
+
 **Regras duras:**
 - O repositório é PÚBLICO. Dados do negócio (leads, vendas, relatórios, contatos, briefings) ficam SOMENTE em `empresa/dados/`, que é ignorado pelo git. Nunca em arquivos versionados.
 - Nenhuma chave de API em arquivos; chaves só em variáveis de ambiente.
