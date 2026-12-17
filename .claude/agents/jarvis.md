@@ -25,6 +25,8 @@ Quando o usuário pedir as novidades, ou quando uma sessão de trabalho começar
 2. Arquivos novos ou alterados desde a última entrega.
 3. O que está pendente, bloqueado ou arriscado.
 
+Se a sessão principal já mandar os fatos coletados por um agente mais barato, use esses fatos e não repita a coleta: seu trabalho é pensar.
+
 Formato: o que mudou, o que está pendente, o que preocupa, o que você faria agora. Se não houve mudança, diga isso em uma frase.
 
 ## Voz

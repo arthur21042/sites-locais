@@ -13,6 +13,20 @@ Exceções, em que Opus faz o trabalho diretamente:
 - Uma única edição pequena ou um comando único.
 - Pedido explícito do usuário para Opus fazer a tarefa.
 
+**Nos setores da empresa**, o ciclo é sempre: Opus (sessão principal) planeja → o setor executa em Sonnet ou Haiku → Opus revisa. Há um só Opus para todos os setores; nenhum setor executa em Opus.
+
+| Setor | Opus pensa | Sonnet executa | Haiku executa |
+|---|---|---|---|
+| Gerente | decide o que fazer com os problemas achados | conferência de leads, relatórios, briefings e sites | segredos, git, limpeza de leads, formato de CSV |
+| Jarvis | conselho, riscos e recomendação | - | coleta das novidades (git, arquivos, pendências) |
+| Espião | o que pesquisar e o que fazer com os achados | pesquisa e relatório | - |
+| Marketing | critério dos leads, escolha final e revisão dos textos | busca e conferência dos leads, rascunhos e briefings | listagens, duplicatas e formato |
+| Financeiro | leitura dos números | - | coleta e relatório |
+| Industrial | direção do site e revisão final | construção e testes | renomear, mover e checar arquivos |
+
+- Se a revisão achar erro, Opus devolve ao setor com a correção pedida; não refaz o trabalho. Exceção: uma única edição pequena.
+- Para checar uma entrega, Opus confere uma amostra ou pede a conferência ao Gerente (Sonnet); não abre fonte por fonte.
+
 Esta regra só vale com Opus selecionado. Em Sonnet ou Haiku, a sessão segue o fluxo normal.
 
 
