@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tolentino Digital, sites de uma página para negócios locais</title>
+  <meta name="description" content="Site de uma página com horário, mapa e botão de WhatsApp. Veja 10 modelos: barbearia, salão, restaurante, oficina, pet shop, clínica, estética, academia, loja e escritório. Amostra grátis antes de decidir. A partir de R$ 597.">
+  <meta name="google-site-verification" content="cOUREGi9db4dsgFNpZgfuuSIwavSFUQRQXoFQfBykqc">
+  <link rel="canonical" href="https://tolentino-digital.pages.dev/">
+  <link rel="icon" href="logo-td.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script>
+    // sempre começa do topo, ao abrir ou atualizar (o navegador não lembra a rolagem nem o #trecho)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
+    addEventListener('load', () => scrollTo(0, 0));
+    addEventListener('pageshow', () => scrollTo(0, 0));
+    // liga o scroll interativo só quando há script e o visitante não pediu menos movimento
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('show-on');
+      // entrada: tela preta, a logo é desenhada e a câmera entra no D (menos quando a pessoa volta de uma demonstração)
+      if (!/\/demos\//.test(document.referrer)) document.documentElement.classList.add('entrada-on');
+    }
+  </script>
+  <script src="movimento.js?v=4" defer></script>
+</head>
+<body>
+  <!-- Logo TD, copiada da foto de perfil das redes: o T e o D vazados com a seta subindo para dentro do D. Desenhada uma vez e reaproveitada. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="td-grad" gradientUnits="userSpaceOnUse" x1="215" y1="325" x2="430" y2="150">
+        <stop offset="0" style="stop-color: var(--color-logo-azul)"></stop>
+        <stop offset="0.45" style="stop-color: var(--color-logo-meio)"></stop>
+        <stop offset="1" style="stop-color: var(--color-logo-ciano)"></stop>
+      </linearGradient>
+      <path id="td-t" d="M285 250.5L285 177.5L328 177.5L347.5 158.75L215 158.75L215 177.5L267.5 177.5L267.5 292L314.5 234.5L305.5 230L339.5 214.5L330.5 251.5L324.5 241L255 324L255 188.5L203.75 188.5L203.75 147.5L367.5 147.5L335 188L297.5 188L297.5 235.5Z"></path>
+      <path id="td-d" d="M322.5 264L323 281L346 281A45.5 45.5 0 0 0 354.7 190.8L356.7 180.5A56 56 0 0 1 346 291.5L315 291.5L300 311L346 311A75.5 75.5 0 0 0 375.5 166L380 155.4A87 87 0 0 1 346 322.5L273.75 322.5Z"></path>
+      <clipPath id="td-ct"><use href="#td-t"></use></clipPath>
+      <clipPath id="td-cd"><use href="#td-d"></use></clipPath>
+      <symbol id="td-mono" viewBox="198 142 240 186">
+        <g style="fill: url(#td-grad)"><use href="#td-t"></use><use href="#td-d"></use></g>
+        <g fill="none" stroke-width="3.5" style="stroke: var(--color-logo-reflexo)"><use href="#td-t" clip-path="url(#td-ct)"></use><use href="#td-d" clip-path="url(#td-cd)"></use></g>
+      </symbol>
+      <symbol id="td-nome" viewBox="150 355 340 72">
+        <g fill="none" stroke-width="5.2" style="stroke: var(--color-logo-texto)">
+          <path d="M154.8 362.4H183M168.2 359.8V391.5M238.2 359.8V388.9H260.7M269.8 362.4H296.5M296.5 374.1H272.4V388.9H296.5M347 362.4H376.3M361.2 359.8V391.5M388 359.8V391.5"></path>
+          <circle cx="207.3" cy="375.65" r="14.2"></circle><circle cx="462.6" cy="375.65" r="14.2"></circle>
+        </g>
+        <path style="fill: var(--color-logo-texto)" d="M306.2 391.5V359.8H311.6L332.2 384V359.8H337.3V391.5H331.9L311.3 367.3V391.5ZM402.7 391.5V359.8H408.1L428.7 384V359.8H433.8V391.5H428.4L407.8 367.3V391.5Z"></path>
+        <path fill="none" stroke-width="3.9" style="stroke: var(--color-logo-digital)" d="M248.6 405.8V423.3M246.7 407.75H252.95A6.8 6.8 0 0 1 252.95 421.35H246.7M275.2 405.8V423.3M301.1 409.7A6.8 6.8 0 1 0 303.1 414.55H297.5M316.1 405.8V423.3M326.7 407.75H341.7M334.2 405.8V423.3M347.8 423.3L356.7 408L365.6 423.3M350.6 417.5H362.8M378.6 405.8V421.35H387.5"></path>
+      </symbol>
+      <symbol id="td-completa" viewBox="150 135 340 300">
+        <use href="#td-mono" x="198" y="142" width="240" height="186"></use>
+        <use href="#td-nome" x="150" y="355" width="340" height="72"></use>
+      </symbol>
+      <symbol id="td-logo" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" style="fill: var(--color-logo-fundo)"></circle>
+        <use href="#td-mono" x="11" y="15.6" width="42" height="32.6"></use>
+      </symbol>
+    </defs>
+  </svg>
+  <!-- Entrada: tela preta, a logo é desenhada traço por traço, a câmera entra pelo D e o site cai em cachoeira. Clique ou tecla pula. -->
+  <div class="entrada" aria-hidden="true">
+    <div class="entrada-cena">
+      <span class="entrada-furo"></span>
+      <svg class="entrada-logo" viewBox="150 135 340 300">
+        <g class="entrada-forma">
+          <path pathLength="1" d="M285 250.5L285 177.5L328 177.5L347.5 158.75L215 158.75L215 177.5L267.5 177.5L267.5 292L314.5 234.5L305.5 230L339.5 214.5L330.5 251.5L324.5 241L255 324L255 188.5L203.75 188.5L203.75 147.5L367.5 147.5L335 188L297.5 188L297.5 235.5Z"></path>
+          <path class="forma-d" pathLength="1" d="M322.5 264L323 281L346 281A45.5 45.5 0 0 0 354.7 190.8L356.7 180.5A56 56 0 0 1 346 291.5L315 291.5L300 311L346 311A75.5 75.5 0 0 0 375.5 166L380 155.4A87 87 0 0 1 346 322.5L273.75 322.5Z"></path>
+        </g>
+        <g class="entrada-reflexo" fill="none" stroke-width="3.5"><use href="#td-t" clip-path="url(#td-ct)"></use><use href="#td-d" clip-path="url(#td-cd)"></use></g>
+        <g class="entrada-letras" fill="none">
+          <g class="letras-1" stroke-width="5.2" stroke-linejoin="bevel">
+            <path pathLength="1" d="M154.8 362.4H183M168.2 359.8V391.5"></path>
+            <circle pathLength="1" cx="207.3" cy="375.65" r="14.2"></circle>
+            <path pathLength="1" d="M238.2 359.8V388.9H260.7"></path>
+            <path pathLength="1" d="M269.8 362.4H296.5M296.5 374.1H272.4V388.9H296.5"></path>
+            <path pathLength="1" stroke-width="5.1" d="M308.9 391.5V362L334.6 389.3V359.8"></path>
+            <path pathLength="1" d="M347 362.4H376.3M361.2 359.8V391.5"></path>
+            <path pathLength="1" d="M388 359.8V391.5"></path>
+            <path pathLength="1" stroke-width="5.1" d="M405.4 391.5V362L431.1 389.3V359.8"></path>
+            <circle pathLength="1" cx="462.6" cy="375.65" r="14.2"></circle>
+          </g>
+          <path class="letras-2" pathLength="1" stroke-width="3.9" stroke-linejoin="bevel" d="M248.6 405.8V423.3M246.7 407.75H252.95A6.8 6.8 0 0 1 252.95 421.35H246.7M275.2 405.8V423.3M301.1 409.7A6.8 6.8 0 1 0 303.1 414.55H297.5M316.1 405.8V423.3M326.7 407.75H341.7M334.2 405.8V423.3M347.8 423.3L356.7 408L365.6 423.3M350.6 417.5H362.8M378.6 405.8V421.35H387.5"></path>
+        </g>
+        <!-- depois de desenhadas, as letras viram a versão exata da logo -->
+        <use class="entrada-nome-final" href="#td-nome" x="150" y="355" width="340" height="72"></use>
+      </svg>
+    </div>
+  </div>
+  <header class="nav container">
+    <a class="marca" href="#topo" aria-label="Tolentino Digital, início">
+      <svg class="logo" aria-hidden="true"><use href="#td-logo"></use></svg>
+      <span class="marca-texto"><b>TOLENTINO</b><small>DIGITAL</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#modelos">Modelos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#preco">Preços</a>
+    </nav>
+    <a class="botao botao-leve" href="#pedido">Pedir amostra</a>
+  </header>
+
+  <main id="topo">
+    <!-- Topo: a mensagem e a logo grande da Tolentino Digital. -->
+    <section class="abre" aria-labelledby="hero-titulo">
+      <div class="abre-palco container">
+        <div class="abre-texto">
+          <h1 id="hero-titulo" style="--i:0" aria-label="Seu negócio inteiro em uma página.">Seu negócio inteiro <span class="destaque">em uma página.</span></h1>
+          <p class="hero-frase" style="--i:1">Horário, mapa e WhatsApp num site que você vê antes de pagar.</p>
+          <div class="hero-acoes" style="--i:2">
+            <a class="botao" href="#pedido">Pedir amostra grátis</a>
+            <a class="link-preco" href="#modelos">Ver os modelos funcionando</a>
+          </div>
+        </div>
+        <div class="abre-emblema" aria-hidden="true">
+          <span class="emblema-anel"></span><span class="emblema-anel"></span>
+          <svg class="emblema-logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" class="emblema-fundo"></circle><use href="#td-completa" x="16" y="21" width="68" height="60"></use></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine: as 10 demonstrações abertas de verdade, num carrossel grande. -->
+    <section class="modelos faixa-clara" id="modelos" aria-labelledby="modelos-titulo">
+      <div class="container modelos-topo">
+        <h2 id="modelos-titulo">Escolha um modelo e veja o site funcionando.</h2>
+        <p class="secao-frase">Cada amostra é um site de verdade. Clique na tela para rolar e tocar nos botões. O seu fica assim, com o seu nome, fotos e cores.</p>
+      </div>
+      <div class="vitrine" data-vitrine>
+        <div class="vitrine-trilho" data-trilho>
+        <article class="slide ativo" data-slide aria-label="Barbearia: Navalha &amp; Co.">
+          <div class="slide-tela">
+            <iframe data-src="demos/barbearia.html" title="Site de demonstração: Barbearia, Navalha &amp; Co." loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Barbearia"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Barbearia</strong><small>Navalha &amp; Co.</small><a href="demos/barbearia.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Salão de beleza: Studio Lírio">
+          <div class="slide-tela">
+            <iframe data-src="demos/salao.html" title="Site de demonstração: Salão de beleza, Studio Lírio" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Salão de beleza"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Salão de beleza</strong><small>Studio Lírio</small><a href="demos/salao.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Restaurante e marmitaria: Cantina Dona Rosa">
+          <div class="slide-tela">
+            <iframe data-src="demos/restaurante.html" title="Site de demonstração: Restaurante e marmitaria, Cantina Dona Rosa" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Restaurante e marmitaria"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Restaurante e marmitaria</strong><small>Cantina Dona Rosa</small><a href="demos/restaurante.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Oficina mecânica: Garagem Torque">
+          <div class="slide-tela">
+            <iframe data-src="demos/oficina.html" title="Site de demonstração: Oficina mecânica, Garagem Torque" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Oficina mecânica"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Oficina mecânica</strong><small>Garagem Torque</small><a href="demos/oficina.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Pet shop: Patas &amp; Banho">
+          <div class="slide-tela">
+            <iframe data-src="demos/petshop.html" title="Site de demonstração: Pet shop, Patas &amp; Banho" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Pet shop"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Pet shop</strong><small>Patas &amp; Banho</small><a href="demos/petshop.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Clínica odontológica: Odonto Vale">
+          <div class="slide-tela">
+            <iframe data-src="demos/clinica.html" title="Site de demonstração: Clínica odontológica, Odonto Vale" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Clínica odontológica"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Clínica odontológica</strong><small>Odonto Vale</small><a href="demos/clinica.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Estética: Aurora Estética">
+          <div class="slide-tela">
+            <iframe data-src="demos/estetica.html" title="Site de demonstração: Estética, Aurora Estética" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Estética"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Estética</strong><small>Aurora Estética</small><a href="demos/estetica.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Academia e personal: Studio Forja">
+          <div class="slide-tela">
+            <iframe data-src="demos/academia.html" title="Site de demonstração: Academia e personal, Studio Forja" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Academia e personal"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Academia e personal</strong><small>Studio Forja</small><a href="demos/academia.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Loja de bairro: Empório Graúna">
+          <div class="slide-tela">
+            <iframe data-src="demos/loja.html" title="Site de demonstração: Loja de bairro, Empório Graúna" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Loja de bairro"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Loja de bairro</strong><small>Empório Graúna</small><a href="demos/loja.html">Abrir em tela cheia</a></div>
+        </article>
+        <article class="slide" data-slide aria-label="Contabilidade e escritório: Prado Contabilidade">
+          <div class="slide-tela">
+            <iframe data-src="demos/escritorio.html" title="Site de demonstração: Contabilidade e escritório, Prado Contabilidade" loading="lazy" tabindex="-1"></iframe>
+            <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Contabilidade e escritório"><span>Clique para navegar no site</span></button>
+          </div>
+          <div class="slide-legenda"><strong>Contabilidade e escritório</strong><small>Prado Contabilidade</small><a href="demos/escritorio.html">Abrir em tela cheia</a></div>
+        </article>
+        </div>
+      </div>
+      <div class="container vitrine-controles" data-controles hidden>
+        <button class="vitrine-seta" type="button" data-vai="-1" aria-label="Modelo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="vitrine-abas" role="group" aria-label="Escolher o modelo">
+          <button type="button" data-aba="0">Barbearia</button>
+          <button type="button" data-aba="1">Salão de beleza</button>
+          <button type="button" data-aba="2">Restaurante</button>
+          <button type="button" data-aba="3">Oficina mecânica</button>
+          <button type="button" data-aba="4">Pet shop</button>
+          <button type="button" data-aba="5">Clínica odontológica</button>
+          <button type="button" data-aba="6">Estética</button>
+          <button type="button" data-aba="7">Academia</button>
+          <button type="button" data-aba="8">Loja de bairro</button>
+          <button type="button" data-aba="9">Contabilidade</button>
+        </div>
+        <span class="vitrine-conta" data-conta aria-live="polite">1 de 10</span>
+        <button class="vitrine-seta" type="button" data-vai="1" aria-label="Próximo modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+      <p class="container modelos-outros">Seu tipo de negócio não está aqui? Eu faço para qualquer negócio do bairro. É só pedir a amostra.</p>
+    </section>
+
+    <section class="como container" id="como" aria-labelledby="como-titulo" data-scroll>
+      <div class="como-texto">
+        <h2 id="como-titulo">Do primeiro oi ao site no ar.</h2>
+        <ol class="passos">
+          <li><span class="passo-n">1</span><div><h3>Você me conta do seu negócio</h3><p>Nome, serviços e horário, por mensagem. Se tiver fotos, melhor.</p></div></li>
+          <li><span class="passo-n">2</span><div><h3>Eu monto a amostra grátis</h3><p>Você abre o link e vê o seu site pronto no celular, antes de pagar qualquer coisa.</p></div></li>
+          <li><span class="passo-n">3</span><div><h3>Aprovou, vai ao ar</h3><p>Pagamento único no Pix. Em até 24 horas o site está publicado.</p></div></li>
+        </ol>
+      </div>
+      <div class="chat" aria-label="Exemplo de conversa">
+        <p class="balao balao-cliente" style="--t:0.18">Oi, tenho uma barbearia e não tenho site.</p>
+        <p class="balao balao-arthur" style="--t:0.26">Eu monto uma amostra do seu site, grátis, e te mando o link.</p>
+        <p class="balao balao-cliente" style="--t:0.34">Gostei. Pode publicar.</p>
+        <p class="balao balao-arthur" style="--t:0.42">É só fazer o Pix. Em até 24 horas está no ar.</p>
+      </div>
+    </section>
+
+    <section class="preco faixa-clara" id="preco" aria-labelledby="preco-titulo">
+      <div class="container preco-grade">
+        <h2 id="preco-titulo">Um site, preço fechado.</h2>
+        <div class="planos">
+          <div class="plano" data-scroll>
+            <h3>Site de uma página</h3>
+            <p class="preco-valor num">R$ 597</p>
+            <p class="preco-sub">Pagamento único no Pix.</p>
+            <p class="plano-desc">Uma página com serviços, horário, mapa e botão de WhatsApp.</p>
+            <a class="botao" href="#pedido">Quero o meu site</a>
+          </div>
+        </div>
+
+        <div class="tabela-rolo">
+          <table class="comparar">
+            <caption>O que vem no site</caption>
+            <thead><tr><th scope="col">Incluído</th><th scope="col">No site</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Amostra grátis antes de pagar</th><td><span class="sim">Sim</span></td></tr>
+              <tr><th scope="row">Serviços, horário e mapa com rota</th><td><span class="sim">Sim</span></td></tr>
+              <tr><th scope="row">Botão de WhatsApp</th><td><span class="sim">Sim</span></td></tr>
+              <tr><th scope="row">Feito para celular, tablet e computador</th><td><span class="sim">Sim</span></td></tr>
+              <tr><th scope="row">Seu nome, fotos e cores</th><td><span class="sim">Sim</span></td></tr>
+              <tr><th scope="row">No ar em até 24 horas</th><td><span class="sim">Sim</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="extras">
+          <h3 class="extras-titulo">Para o site continuar trabalhando por você</h3>
+          <div class="extras-grade">
+            <article class="extra">
+              <h4>Manutenção mensal</h4>
+              <p class="extra-valor num">R$ 49<small>/mês</small></p>
+              <p class="extra-desc">Você manda uma mensagem e eu atualizo. O site nunca fica desatualizado.</p>
+              <ul class="extra-lista">
+                <li>Horário, preços e serviços sempre em dia</li>
+                <li>Fotos novas e promoções quando você quiser</li>
+                <li>Feriados e avisos colocados na hora</li>
+                <li>Site no ar e funcionando, sem você se preocupar</li>
+              </ul>
+            </article>
+            <article class="extra">
+              <h4>Domínio próprio .com.br</h4>
+              <p class="extra-valor num">~R$ 40<small>/ano</small></p>
+              <p class="extra-desc">Um endereço com o nome do seu negócio, fácil de falar e de lembrar.</p>
+              <ul class="extra-lista">
+                <li>seunegocio.com.br no cartão, na fachada e no Instagram</li>
+                <li>Registrado no seu nome: o endereço é seu</li>
+                <li>Eu cuido do registro e da configuração</li>
+                <li>Passa mais confiança para quem procura no Google</li>
+              </ul>
+            </article>
+          </div>
+          <p class="extras-nota">Os dois são opcionais. O site funciona sem eles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container duvidas" aria-labelledby="duvidas-titulo">
+      <h2 id="duvidas-titulo">Dúvidas comuns</h2>
+      <div class="duvidas-lista">
+        <details>
+          <summary>Já tenho Instagram. Preciso de site?</summary>
+          <p>O Instagram mostra o seu trabalho para quem já te segue. O site aparece para quem pesquisa o seu serviço no Google e junta horário, mapa e WhatsApp num lugar só. Dá para colocar o link na bio também.</p>
+        </details>
+        <details>
+          <summary>E se eu não gostar da amostra?</summary>
+          <p>Você não paga nada. A amostra é grátis e sem compromisso.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo demora?</summary>
+          <p>A amostra sai em poucos dias. Depois que você aprova, o site fica no ar em até 24 horas.</p>
+        </details>
+        <details>
+          <summary>O domínio fica no meu nome?</summary>
+          <p>Sim. O domínio .com.br é opcional e fica registrado no seu nome, por cerca de R$ 40 por ano.</p>
+        </details>
+        <details>
+          <summary>Preciso entender de internet?</summary>
+          <p>Não. Você me passa as informações por mensagem e eu cuido do resto.</p>
+        </details>
+        <details>
+          <summary>Posso mudar o horário ou os preços depois?</summary>
+          <p>Pode. Com a manutenção de R$ 49 por mês, eu atualizo sempre que precisar.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="pedido faixa-clara" id="pedido" aria-labelledby="pedido-titulo">
+      <div class="container pedido-grade">
+        <div>
+          <h2 id="pedido-titulo">Peça a amostra do seu negócio.</h2>
+          <p class="secao-frase">Preencha e o WhatsApp abre com a mensagem pronta. Você revisa e envia.</p>
+        </div>
+        <form class="form" action="https://wa.me/5544991747528" method="get" data-form>
+          <label>Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+          <label>Nome do negócio<input type="text" name="negocio" autocomplete="organization"></label>
+          <label>Tipo de negócio
+            <select name="tipo">
+              <option>Barbearia</option><option>Salão de beleza</option><option>Restaurante ou marmitaria</option><option>Oficina mecânica</option><option>Pet shop</option><option>Clínica ou consultório</option><option>Estética</option><option>Academia ou personal</option><option>Loja</option><option>Escritório</option><option>Outro</option>
+            </select>
+          </label>
+          <label class="form-largo">Algo mais (opcional)<textarea name="obs" rows="3"></textarea></label>
+          <button class="botao form-largo" type="submit">Enviar pelo WhatsApp</button>
+          <p class="form-nota form-largo">Nada fica guardado neste site: o texto vai só para a conversa no WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape container">
+    <span class="marca"><svg class="logo" aria-hidden="true"><use href="#td-logo"></use></svg><span class="marca-texto"><b>TOLENTINO</b><small>DIGITAL</small></span></span>
+    <a href="https://wa.me/5544991747528">WhatsApp (44) 99174-7528</a>
+    <a href="mailto:arthur.tolentino.digital@gmail.com">arthur.tolentino.digital@gmail.com</a>
+  </footer>
+
+  <a class="whats-flutua" href="https://wa.me/5544991747528?text=Oi%2C%20quero%20uma%20amostra%20gr%C3%A1tis%20do%20site%20do%20meu%20neg%C3%B3cio" aria-label="Falar no WhatsApp">
+    <span class="whats-rotulo" aria-hidden="true">Peça sua amostra grátis</span>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+  </a>
+
+  <script>
+  (() => {
+    const raiz = document.documentElement;
+    const limita = (v) => Math.min(1, Math.max(0, v));
+    const suave = (v, a, b) => { const x = limita((v - a) / (b - a)); return x * x * (3 - 2 * x); };
+    const acelera = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+    /* formulário: monta a mensagem e abre o WhatsApp */
+    const form = document.querySelector('[data-form]');
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      if (!form.reportValidity()) return;
+      const d = new FormData(form);
+      let t = `Oi, Arthur! Sou ${d.get('nome').trim()}`;
+      if (d.get('negocio').trim()) t += `, da ${d.get('negocio').trim()}`;
+      t += `. Tenho ${d.get('tipo').toLowerCase()} e quero uma amostra grátis do site.`;
+      if (d.get('obs').trim()) t += ` ${d.get('obs').trim()}`;
+      window.open(`https://wa.me/5544991747528?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
+    });
+
+    const movimento = raiz.classList.contains('show-on');
+
+    /* entrada: a logo é desenhada, a câmera entra no D e o topo cai em cachoeira */
+    if (raiz.classList.contains('entrada-on')) {
+      // cada pedaço do topo vira uma "gota" com a sua vez na cachoeira
+      const titulo = document.getElementById('hero-titulo');
+      [...titulo.childNodes].forEach((no) => {
+        if (no.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          no.textContent.split(/(\s+)/).forEach((p) => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.append(p); return; }
+            const s = document.createElement('span'); s.className = 'gota'; s.textContent = p; frag.append(s);
+          });
+          no.replaceWith(frag);
+        } else {
+          // o trecho colorido vira uma gota por palavra, cada uma com o seu degradê
+          const frag = document.createDocumentFragment();
+          no.textContent.trim().split(/\s+/).forEach((p, i) => {
+            if (i) frag.append(' ');
+            const s = document.createElement('span'); s.className = `${no.className} gota`; s.textContent = p; frag.append(s);
+          });
+          no.replaceWith(frag);
+        }
+      });
+      titulo.setAttribute('aria-label', 'Seu negócio inteiro em uma página.');
+      const gotas = [
+        ...document.querySelectorAll('.nav .marca, .nav-links a, .nav .botao-leve'),
+        ...titulo.querySelectorAll('.gota'),
+        document.querySelector('.hero-frase'),
+        ...document.querySelectorAll('.hero-acoes > *, .abre-emblema, .modelos-topo > *'),
+      ];
+      gotas.forEach((g, i) => { g.classList.add('gota'); g.style.setProperty('--c', i); });
+      const fecha = () => raiz.classList.add('entrada-pulou');
+      const fim = () => raiz.classList.remove('entrada-on', 'entrada-pulou');
+      setTimeout(fim, 6600);
+      document.querySelector('.entrada').addEventListener('click', () => { fecha(); setTimeout(fim, 2200); });
+      addEventListener('keydown', () => { fecha(); setTimeout(fim, 2200); }, { once: true });
+    }
+
+    /* elementos que reagem à rolagem: recebem --p de 0 (entrando) a 1 (saindo) */
+    const vistos = new Set();
+    let pedido = false;
+    function quadro() {
+      pedido = false;
+      vistos.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--p', limita((window.innerHeight - r.top) / (window.innerHeight + r.height)).toFixed(3));
+      });
+    }
+    const pede = () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } };
+    if (movimento) {
+      const io = new IntersectionObserver((ens) => { ens.forEach((en) => en.isIntersecting ? vistos.add(en.target) : vistos.delete(en.target)); pede(); }, { rootMargin: '10% 0px' });
+      document.querySelectorAll('[data-scroll]').forEach((el) => { el.style.setProperty('--p', 0); io.observe(el); });
+      addEventListener('scroll', pede, { passive: true });
+      addEventListener('resize', pede);
+    }
+
+    /* vitrine: carrossel grande com as amostras funcionando */
+    const vitrine = document.querySelector('[data-vitrine]');
+    const trilho = vitrine.querySelector('[data-trilho]');
+    const slides = [...trilho.querySelectorAll('[data-slide]')];
+    const abas = [...document.querySelectorAll('[data-aba]')];
+    const conta = document.querySelector('[data-conta]');
+    document.querySelector('[data-controles]').hidden = false;
+    let atual = 0, arrasto = null, dicaMostrada = false, liberado = false;
+
+    // as amostras só carregam quando a vitrine chega perto da tela e a entrada já acabou,
+    // e só a da frente e as vizinhas: no celular isso evita travar a abertura e gastar dados
+    function carrega(i) {
+      if (!liberado) return;
+      [i, i + 1, i - 1].forEach((k) => {
+        const f = slides[(k + slides.length) % slides.length].querySelector('iframe');
+        if (f.dataset.src && !f.getAttribute('src')) f.src = f.dataset.src;
+      });
+    }
+    new IntersectionObserver(([en], obs) => {
+      if (!en.isIntersecting) return;
+      obs.disconnect();
+      const libera = () => {
+        if (raiz.classList.contains('entrada-on')) { setTimeout(libera, 300); return; }
+        liberado = true; carrega(atual);
+      };
+      libera();
+    }, { rootMargin: '100% 0px' }).observe(vitrine);
+
+    function posicao(i) {
+      const s = slides[i];
+      return vitrine.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
+    }
+    function vai(i, foco) {
+      atual = (i + slides.length) % slides.length;
+      trilho.style.setProperty('--x', `${posicao(atual).toFixed(1)}px`);
+      slides.forEach((s, k) => {
+        const ativo = k === atual;
+        s.classList.toggle('ativo', ativo);
+        if (!ativo) s.classList.remove('usando');
+        s.querySelector('.slide-ativar').tabIndex = ativo ? 0 : -1;
+        s.querySelector('.slide-legenda a').tabIndex = ativo ? 0 : -1;
+      });
+      abas.forEach((a, k) => a.setAttribute('aria-current', k === atual ? 'true' : 'false'));
+      const aba = abas[atual];
+      if (aba) aba.parentElement.scrollTo({ left: aba.offsetLeft - aba.parentElement.clientWidth / 2 + aba.offsetWidth / 2, behavior: movimento ? 'smooth' : 'auto' });
+      conta.textContent = `${atual + 1} de ${slides.length}`;
+      carrega(atual);
+      // a amostra da frente repete a entrada da capa
+      const quadroDemo = slides[atual].querySelector('iframe');
+      try { quadroDemo.contentWindow.postMessage('tolentino:capa', location.origin); } catch (e) {}
+      if (foco) slides[atual].querySelector('.slide-ativar').focus({ preventScroll: true });
+    }
+    function usa(s) {
+      slides.forEach((k) => k.classList.toggle('usando', k === s));
+      s.classList.remove('dica');
+      const f = s.querySelector('iframe');
+      f.tabIndex = 0;
+      f.focus({ preventScroll: true });
+    }
+    function solta(s) { s.classList.remove('usando'); s.querySelector('iframe').tabIndex = -1; }
+
+    document.querySelectorAll('[data-vai]').forEach((b) => b.addEventListener('click', () => vai(atual + +b.dataset.vai)));
+    abas.forEach((a, k) => a.addEventListener('click', () => vai(k)));
+    // no celular a amostra abre em tela cheia: navegar dentro do cartão pequeno fica apertado
+    const toque = matchMedia('(pointer: coarse)');
+    const rotuloDica = () => slides.forEach((s) => { s.querySelector('.slide-ativar span').textContent = toque.matches ? 'Toque para abrir o site' : 'Clique para navegar no site'; });
+    rotuloDica();
+    toque.addEventListener?.('change', rotuloDica);
+    slides.forEach((s, k) => {
+      s.querySelector('.slide-ativar').addEventListener('click', (ev) => {
+        if (arrasto && arrasto.mexeu) return;
+        if (k !== atual) { vai(k); return; }
+        if (toque.matches) { location.href = s.querySelector('.slide-legenda a').href; return; }
+        usa(s);
+      });
+      s.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') solta(s); });
+      s.addEventListener('click', (ev) => { if (k !== atual && !(arrasto && arrasto.mexeu)) { ev.preventDefault(); vai(k); } });
+    });
+    // tocar fora da tela devolve a rolagem para a página
+    document.addEventListener('pointerdown', (ev) => { slides.forEach((s) => { if (s.classList.contains('usando') && !s.contains(ev.target)) solta(s); }); });
+    // teclado: setas trocam de modelo quando o foco está na vitrine
+    vitrine.parentElement.addEventListener('keydown', (ev) => {
+      if (ev.target.closest('iframe')) return;
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); vai(atual + 1, ev.target.closest('.slide-ativar')); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); vai(atual - 1, ev.target.closest('.slide-ativar')); }
+      if (ev.key === 'Escape') slides.forEach(solta);
+    });
+
+    // arrastar para os lados (mouse ou dedo), fora da tela em uso
+    vitrine.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0 || ev.target.closest('.usando')) return;
+      arrasto = { x0: ev.clientX, y0: ev.clientY, x: posicao(atual), mexeu: false, id: ev.pointerId };
+    });
+    addEventListener('pointermove', (ev) => {
+      if (!arrasto || ev.pointerId !== arrasto.id) return;
+      const dx = ev.clientX - arrasto.x0;
+      if (!arrasto.mexeu) {
+        if (Math.abs(ev.clientY - arrasto.y0) > Math.abs(dx) && Math.abs(ev.clientY - arrasto.y0) > 8) { arrasto = null; return; }
+        if (Math.abs(dx) < 8) return;
+        arrasto.mexeu = true;
+        vitrine.classList.add('arrastando');
+      }
+      trilho.style.setProperty('--x', `${(arrasto.x + dx).toFixed(1)}px`);
+    });
+    const fimArrasto = (ev) => {
+      if (!arrasto) return;
+      const a = arrasto;
+      vitrine.classList.remove('arrastando');
+      if (a.mexeu) {
+        const dx = ev.clientX - a.x0;
+        const passo = Math.abs(dx) > slides[atual].offsetWidth * 0.18 ? (dx < 0 ? 1 : -1) : 0;
+        vai(atual + passo);
+        setTimeout(() => { arrasto = null; }, 0);
+      } else arrasto = null;
+    };
+    addEventListener('pointerup', fimArrasto);
+    addEventListener('pointercancel', fimArrasto);
+
+    // a dica "clique para navegar" aparece sozinha na primeira vez que a vitrine entra na tela
+    new IntersectionObserver(([en], obs) => {
+      if (!en.isIntersecting || dicaMostrada) return;
+      dicaMostrada = true; obs.disconnect();
+      const s = slides[atual];
+      s.classList.add('dica');
+      setTimeout(() => s.classList.remove('dica'), 3200);
+    }, { threshold: 0.5 }).observe(vitrine);
+
+    addEventListener('resize', () => vai(atual));
+    addEventListener('load', () => vai(atual));
+    vai(0);
+  })();
+  </script>
+
+
+</body></html>

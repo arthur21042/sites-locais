@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+:root { --bg: oklch(97% .005 90); --ink: oklch(22% .02 260); --accent: oklch(38% .08 260); --accent-ink: oklch(98% .005 90); --muted: oklch(42% .02 260); --card: oklch(99.5% .003 90); --rule: oklch(86% .015 260); }
+.t-es { --r: 4px; }
+.t-es .hero { padding: 44px 0 64px; border-bottom: 1px solid var(--rule); }
+.t-es .hero .wrap { display: grid; gap: 36px; align-items: center; }
+.t-es .hero .wrap > div:first-child { display: grid; gap: 18px; justify-items: start; }
+.t-es .eyebrow { font: 600 .85rem var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.t-es h1 { font-weight: 700; color: var(--accent); font-size: clamp(2.3rem,10vw,4.6rem); }
+.t-es .lede { color: var(--ink); }
+.ledger { position: relative; height: 300px; background: repeating-linear-gradient(0deg,transparent 0 35px,var(--rule) 35px 36px),linear-gradient(90deg,transparent 0 60%,var(--rule) 60% calc(60% + 1px),transparent calc(60% + 1px) 80%,var(--rule) 80% calc(80% + 1px),transparent calc(80% + 1px)); border-top: 6px solid var(--accent); overflow: clip; }
+.ledger::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; width: 2px; background: color-mix(in oklch,var(--accent) 55%,transparent); }
+.ledger i { position: absolute; left: 62px; height: 8px; border-radius: 4px; background: color-mix(in oklch,var(--ink) 22%,transparent); }
+.ledger i:nth-child(1) { top: 46px; width: 34%; }
+.ledger i:nth-child(2) { top: 82px; width: 42%; }
+.ledger i:nth-child(3) { top: 118px; width: 28%; }
+.ledger i:nth-child(4) { top: 154px; width: 38%; }
+.ledger i:nth-child(5) { top: 190px; width: 32%; }
+.ledger i:nth-child(6) { top: 226px; width: 40%; }
+.ledger b { position: absolute; right: 6%; width: 12%; height: 8px; border-radius: 4px; background: var(--accent); }
+.ledger b:nth-of-type(1) { top: 46px; }
+.ledger b:nth-of-type(2) { top: 118px; width: 9%; }
+.ledger b:nth-of-type(3) { top: 190px; width: 14%; }
+.ledger b:nth-of-type(4) { top: 262px; width: 11%; }
+@media (min-width: 820px) {
+  .t-es .hero .wrap { grid-template-columns: 1.2fr .8fr; }
+  .ledger { height: 380px; }
+}
+.t-es .sec h2 { font-weight: 700; color: var(--accent); }
+.t-es .svc { gap: 0; border-top: 2px solid var(--accent); }
+.t-es .svc li { display: grid; grid-template-columns: 36px 1fr; gap: 2px 12px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.t-es .svc .no { font: 600 1rem/1.6 var(--display); color: var(--muted); }
+.t-es .svc b { font: 700 1.2rem/1.3 var(--display); display: block; }
+.t-es .svc .price { grid-column: 2; color: var(--accent); }
+@media (min-width: 700px) {
+  .t-es .svc li { grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 4px 16px; }
+  .t-es .svc .price { grid-column: auto; }
+}
+.t-es .about { background: var(--card); border-block: 1px solid var(--rule); }
+.t-es .about .wrap { display: grid; gap: 32px; }
+.t-es .about .txt p { max-width: 52ch; }
+.how { list-style: none; padding: 0; counter-reset: h; display: grid; gap: 0; border-top: 2px solid var(--accent); }
+.how li { counter-increment: h; padding: 16px 0 16px 48px; position: relative; border-bottom: 1px solid var(--rule); }
+.how li::before { content: counter(h); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 700 1rem var(--display); }
+.how strong { display: block; font: 700 1.15rem var(--display); }
+.how span { color: var(--muted); }
+@media (min-width: 820px) {
+  .t-es .about .wrap { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+}
+.t-es .card { border-top: 4px solid var(--accent); }
+@media (min-width: 760px) {
+  .t-es .info { grid-template-columns: 1fr 1fr; }
+}
+.t-es .cta { background: var(--accent); }
+.t-es .cta h2 { font-weight: 700; }
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prado Contabilidade · Escritório de contabilidade em Curitiba (demonstração)</title>
+<meta name="description" content="Demonstração de site de uma página para escritório de contabilidade em Curitiba: serviços, preços, horários, mapa e contato pelo WhatsApp.">
+<link rel="stylesheet" href="demo.css">
+<script src="capa.js"></script>
+</head>
+<body class="t-es">
+<header class="studio">
+<span>Demonstração da Tolentino Digital</span>
+<a class="go" href="../index.html#pedido">Quero um site assim</a>
+<a class="back" href="../index.html#modelos">← Voltar</a>
+</header>
+
+<main>
+<section class="hero com-foto" aria-labelledby="t">
+<nav class="capa-nav" aria-label="Menu do site"><a class="capa-marca" href="#t">Prado Contabilidade</a><span class="capa-links"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></span><a class="capa-agenda" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20escrit%C3%B3rio%20de%20contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Fale conosco</a></nav>
+<figure class="capa-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg/960px-Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg" alt="" fetchpriority="high" style="object-position:40% 50%"></figure>
+<div class="wrap">
+<div>
+<span class="eyebrow">Escritório de contabilidade</span>
+<h1 id="t">Prado Contabilidade</h1>
+<p class="lede">Abertura de empresa, MEI, imposto de renda e contabilidade mensal, explicados em português claro e com valores combinados antes.</p>
+<a class="btn" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20escrit%C3%B3rio%20de%20contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Falar com o contador</a>
+</div>
+<div class="ledger" aria-hidden="true" data-scroll="rise"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
+</div>
+</section>
+
+<section class="sec" id="servicos" aria-labelledby="s">
+<div class="wrap">
+<h2 id="s">Serviços</h2>
+<p class="note">Preços ilustrativos da demonstração.</p>
+<ul class="svc">
+<li data-scroll="rise"><span class="no" aria-hidden="true">01</span><div><b>Abertura de empresa</b><p>Registro, CNPJ e licenças iniciais.</p></div><span class="price">a partir de R$ 600</span></li>
+<li data-scroll="rise"><span class="no" aria-hidden="true">02</span><div><b>MEI</b><p>Abertura, regularização e declaração anual.</p></div><span class="price">R$ 120</span></li>
+<li data-scroll="rise"><span class="no" aria-hidden="true">03</span><div><b>Imposto de renda pessoa física</b><p>Declaração completa, com conferência dos documentos.</p></div><span class="price">R$ 180</span></li>
+<li data-scroll="rise"><span class="no" aria-hidden="true">04</span><div><b>Contabilidade mensal</b><p>Escrituração, impostos e orientação ao longo do ano.</p></div><span class="price">a partir de R$ 350 /mês</span></li>
+<li data-scroll="rise"><span class="no" aria-hidden="true">05</span><div><b>Folha de pagamento</b><p>Holerites, encargos e admissões.</p></div><span class="price">R$ 40 /funcionário</span></li>
+</ul>
+</div>
+</section>
+
+<section class="sec about" id="sobre" aria-labelledby="a">
+<div class="wrap">
+<div class="txt" data-scroll="rise">
+<h2 id="a">Sobre</h2>
+<p>A Prado Contabilidade atende pequenos negócios, autônomos e famílias. A ideia é tirar o peso da burocracia e deixar claro o que precisa ser feito e em que prazo.</p>
+<p>Você fala direto com o contador responsável, sem fila e sem jargão.</p>
+</div>
+<ol class="how">
+<li data-scroll="rise"><strong>Conversa inicial</strong><span>Entendemos sua situação e o que você precisa.</span></li>
+<li data-scroll="rise"><strong>Proposta por escrito</strong><span>Valor e escopo combinados antes de começar.</span></li>
+<li data-scroll="rise"><strong>Acompanhamento</strong><span>Prazos e obrigações em dia, com aviso antes de cada vencimento.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="sec" id="contato" aria-labelledby="h">
+<div class="wrap info">
+<div class="card" data-scroll="rise">
+<h3 id="h">Horário de atendimento</h3>
+<table>
+<caption class="sr">Horário de atendimento</caption>
+<tbody><tr><th scope="row">Segunda a sexta</th><td>8h30 às 17h30</td></tr>
+<tr class="closed"><th scope="row">Sábado</th><td>Fechado</td></tr>
+<tr class="closed"><th scope="row">Domingo</th><td>Fechado</td></tr>
+</tbody></table>
+</div>
+<div class="card" data-scroll="rise">
+<h3>Endereço</h3>
+<p class="addr">Endereço de demonstração · Curitiba – PR</p>
+<div class="map" role="img" aria-label="Mapa esquemático com a localização do escritório"><i class="h1"></i><i class="h2"></i><i class="v1"></i><i class="v2"></i><i class="dg"></i><i class="pin"></i></div>
+<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Curitiba+PR" target="_blank" rel="noopener">Ver rota no Google Maps</a>
+</div>
+</div>
+</section>
+
+<section class="cta" aria-labelledby="c">
+<div class="wrap">
+<h2 id="c">Converse com o contador</h2>
+<p>Conte sua situação pelo WhatsApp e receba uma proposta com valor e prazo.</p>
+<a class="btn" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20escrit%C3%B3rio%20de%20contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Falar com o contador</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<strong>Prado Contabilidade</strong>
+<p>Negócio fictício, criado como demonstração pela Tolentino Digital.</p>
+<a href="../index.html#modelos">← Voltar para a Tolentino Digital</a>
+<p class="credito">Foto da capa: <a href="https://commons.wikimedia.org/wiki/File:Businessman_working_and_writing_notes_in_office_(Unsplash).jpg" target="_blank" rel="noopener">JESHOOTS.COM</a>, CC0, via Wikimedia Commons.</p>
+</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20escrit%C3%B3rio%20de%20contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio" aria-label="Falar no WhatsApp"><span class="wa-ico" aria-hidden="true"></span></a>
+
+<script>
+(function(){var d=document.documentElement;if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('js');var E=[].slice.call(document.querySelectorAll('[data-scroll]')),V=new Set(E),q=0;function u(){q=0;var h=innerHeight;V.forEach(function(e){var r=e.getBoundingClientRect(),p=(h-r.top)/(h+r.height);e.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3))})}function s(){q||(q=requestAnimationFrame(u))}var o=new IntersectionObserver(function(l){l.forEach(function(i){i.isIntersecting?V.add(i.target):V.delete(i.target)});s()},{rootMargin:'10% 0px'});E.forEach(function(e){o.observe(e)});addEventListener('scroll',s,{passive:true});addEventListener('resize',s);u()})();
+</script>
+</body>
+</html>

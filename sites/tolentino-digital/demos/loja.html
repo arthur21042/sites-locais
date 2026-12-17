@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+:root { --bg: oklch(95% .02 140); --ink: oklch(26% .04 150); --accent: oklch(42% .1 150); --accent-ink: oklch(97% .01 140); --muted: oklch(40% .03 150); --card: oklch(99% .008 140); --wood: oklch(72% .08 65); --wood-d: oklch(58% .08 60); }
+.t-lj { --r: 12px; }
+.t-lj .hero { padding: 36px 0 56px; }
+.t-lj .hero .wrap { display: grid; gap: 32px; align-items: center; }
+.t-lj .hero .wrap > div:first-child { display: grid; gap: 16px; justify-items: start; }
+.t-lj .eyebrow { font: 700 .85rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.t-lj h1 { font-weight: 800; color: var(--accent); font-size: clamp(2.4rem,11vw,5rem); }
+.shelves { display: grid; gap: 0; background: color-mix(in oklch,var(--wood) 22%,var(--card)); border: 8px solid var(--wood-d); border-radius: var(--r); padding: 12px 12px 0; }
+.shelf { display: flex; align-items: flex-end; gap: 8px; height: 96px; border-bottom: 10px solid var(--wood); padding-inline: 6px; }
+.shelf i { display: block; border-radius: 4px 4px 0 0; }
+.shelf .a { width: 30px; height: 70px; background: var(--accent); }
+.shelf .b { width: 44px; height: 46px; background: var(--wood-d); }
+.shelf .c { width: 26px; height: 84px; background: color-mix(in oklch,var(--accent) 45%,var(--card)); border-radius: 10px 10px 0 0; }
+.shelf .d { width: 52px; height: 34px; background: color-mix(in oklch,var(--wood) 60%,var(--ink)); }
+.shelf .e { width: 36px; height: 60px; background: var(--ink); border-radius: 50% 50% 0 0; }
+.shelf .f { width: 40px; height: 52px; background: var(--wood); border: 3px solid var(--wood-d); }
+.shelf .g { width: 22px; height: 76px; background: color-mix(in oklch,var(--ink) 60%,var(--card)); }
+@media (min-width: 800px) {
+  .t-lj .hero .wrap { grid-template-columns: 1.1fr .9fr; }
+  .shelf { height: 112px; }
+}
+.prods { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill,minmax(min(100%,210px),1fr)); }
+.prod { background: var(--card); border-radius: var(--r); padding: 12px 12px 18px; display: grid; gap: 4px; align-content: start; box-shadow: 0 2px 0 var(--wood); }
+.pic { position: relative; height: 104px; border-radius: calc(var(--r)/1.5); background: color-mix(in oklch,var(--wood) 26%,var(--card)); margin-bottom: 8px; overflow: clip; }
+.pic::before, .pic::after { content: ""; position: absolute; }
+.pic.bag::before { inset: 22% 34% 12%; background: var(--accent); border-radius: 4px 4px 8px 8px; }
+.pic.bag::after { left: 34%; right: 34%; top: 22%; height: 14px; background: var(--wood-d); border-radius: 4px 4px 0 0; }
+.pic.jar::before { inset: 30% 36% 12%; background: var(--wood); border-radius: 8px; border: 3px solid var(--wood-d); }
+.pic.jar::after { left: 33%; right: 33%; top: 20%; height: 14px; background: var(--accent); border-radius: 4px; }
+.pic.box::before { inset: 28% 24% 12%; background: var(--accent); border-radius: 4px; }
+.pic.box::after { left: 24%; right: 24%; top: 28%; height: 12px; background: var(--wood-d); box-shadow: 0 0 0 0 var(--ink); }
+.pic.mug::before { left: 30%; width: 32%; top: 30%; bottom: 14%; background: var(--card); border: 4px solid var(--accent); border-radius: 4px 4px 12px 12px; }
+.pic.mug::after { left: 58%; width: 16%; top: 40%; height: 30%; border: 4px solid var(--accent); border-left: 0; border-radius: 0 12px 12px 0; }
+.pic.can::before { inset: 22% 34% 12%; background: var(--wood-d); border-radius: 6px; }
+.pic.can::after { left: 34%; right: 34%; top: 44%; height: 22px; background: var(--card); }
+.pic.cand::before { inset: 34% 38% 12%; background: var(--ink); border-radius: 4px; }
+.pic.cand::after { left: 47%; width: 6%; top: 18%; height: 16px; background: var(--wood-d); border-radius: 50% 50% 0 0; }
+.prod h3 { font-size: 1.15rem; }
+.prod p { color: var(--muted); font-size: .95rem; }
+.prod .price { margin-top: 6px; font-size: 1.3rem; }
+.t-lj .order { background: var(--accent); color: var(--accent-ink); }
+.t-lj .order .note { color: var(--accent-ink); }
+.t-lj .order h2 { color: var(--accent-ink); }
+.steps { list-style: none; padding: 0; display: grid; gap: 14px; counter-reset: s; margin-bottom: 28px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: start; }
+.steps li::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-ink); color: var(--accent); font: 800 1.3rem var(--display); }
+.steps strong { font: 700 1.2rem var(--display); }
+.t-lj .order .btn { background: var(--accent-ink); color: var(--accent); }
+.t-lj .order :focus-visible { outline-color: var(--accent-ink); }
+@media (min-width: 820px) {
+  .t-lj .order .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+  .t-lj .order .steps { margin-bottom: 24px; }
+}
+.t-lj .about .wrap { display: grid; gap: 18px; }
+.t-lj .about .txt { background: var(--card); border-radius: var(--r); padding: 28px; border-bottom: 10px solid var(--wood); }
+@media (min-width: 820px) {
+  .t-lj .about .txt { max-width: 760px; margin-left: auto; }
+}
+.t-lj .card { border: 2px solid color-mix(in oklch,var(--wood) 70%,transparent); }
+@media (min-width: 760px) {
+  .t-lj .info { grid-template-columns: 1fr 1fr; }
+}
+.t-lj .cta { background: var(--ink); color: var(--bg); }
+.t-lj .cta .btn { background: var(--accent-ink); color: var(--ink); }
+.t-lj .cta :focus-visible { outline-color: var(--bg); }
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empório Graúna · Loja de bairro em Curitiba (demonstração)</title>
+<meta name="description" content="Demonstração de site de uma página para loja de bairro em Curitiba: destaques com preços, encomendas e retirada pelo WhatsApp, horários e mapa.">
+<link rel="stylesheet" href="demo.css">
+<script src="capa.js"></script>
+</head>
+<body class="t-lj">
+<header class="studio">
+<span>Demonstração da Tolentino Digital</span>
+<a class="go" href="../index.html#pedido">Quero um site assim</a>
+<a class="back" href="../index.html#modelos">← Voltar</a>
+</header>
+
+<main>
+<section class="hero com-foto" aria-labelledby="t">
+<nav class="capa-nav" aria-label="Menu do site"><a class="capa-marca" href="#t">Empório Graúna</a><span class="capa-links"><a href="#destaques">Destaques</a><a href="#encomendas">Encomendas</a><a href="#sobre">Sobre</a></span><a class="capa-agenda" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20loja%20de%20bairro%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Encomendar</a></nav>
+<figure class="capa-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Sabor_Espana_shop_interior_Cala_Millor.jpg/960px-Sabor_Espana_shop_interior_Cala_Millor.jpg" alt="" fetchpriority="high" style="object-position:50% 50%"></figure>
+<div class="wrap">
+<div>
+<span class="eyebrow">Presentes · Utilidades · Produtos regionais</span>
+<h1 id="t">Empório Graúna</h1>
+<p class="lede">A loja do bairro para achar um presente, uma utilidade para casa ou um produto regional sem sair da vizinhança.</p>
+<a class="btn" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20loja%20de%20bairro%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Encomendar pelo WhatsApp</a>
+</div>
+<div class="shelves" aria-hidden="true" data-scroll="rise">
+<div class="shelf"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>
+<div class="shelf"><i class="f"></i><i class="g"></i><i class="a"></i><i class="e"></i><i class="b"></i><i class="c"></i></div>
+<div class="shelf"><i class="d"></i><i class="c"></i><i class="f"></i><i class="a"></i><i class="g"></i></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="destaques" aria-labelledby="s">
+<div class="wrap">
+<h2 id="s">Destaques da loja</h2>
+<p class="note">Preços ilustrativos da demonstração.</p>
+<ul class="prods">
+<li class="prod" data-scroll="rise"><div class="pic bag" aria-hidden="true"></div><h3>Café moído regional</h3><p>Pacote de 500 g.</p><span class="price">R$ 28</span></li>
+<li class="prod" data-scroll="rise"><div class="pic can" aria-hidden="true"></div><h3>Erva-mate</h3><p>Pacote de 1 kg.</p><span class="price">R$ 24</span></li>
+<li class="prod" data-scroll="rise"><div class="pic jar" aria-hidden="true"></div><h3>Mel de abelha</h3><p>Pote de 300 g.</p><span class="price">R$ 32</span></li>
+<li class="prod" data-scroll="rise"><div class="pic box" aria-hidden="true"></div><h3>Cesta de presente</h3><p>Montada com itens da loja.</p><span class="price">R$ 89</span></li>
+<li class="prod" data-scroll="rise"><div class="pic cand" aria-hidden="true"></div><h3>Vela aromática</h3><p>Para casa ou presente.</p><span class="price">R$ 29</span></li>
+<li class="prod" data-scroll="rise"><div class="pic mug" aria-hidden="true"></div><h3>Caneca esmaltada</h3><p>Resistente, para o dia a dia.</p><span class="price">R$ 22</span></li>
+<li class="prod" data-scroll="rise"><div class="pic jar" aria-hidden="true"></div><h3>Geleia artesanal</h3><p>Pote de 250 g.</p><span class="price">R$ 19</span></li>
+<li class="prod" data-scroll="rise"><div class="pic box" aria-hidden="true"></div><h3>Kit de panos de prato</h3><p>Três peças de algodão.</p><span class="price">R$ 35</span></li>
+</ul>
+</div>
+</section>
+
+<section class="sec order" id="encomendas" aria-labelledby="e">
+<div class="wrap">
+<div data-scroll="rise">
+<h2 id="e">Encomendas e retirada pelo WhatsApp</h2>
+<p class="note">Reserve o que precisa e passe só para buscar.</p>
+</div>
+<div data-scroll="rise">
+<ol class="steps">
+<li><strong>Mande o que procura</strong><span>Escreva o produto ou o tipo de presente e o valor que quer gastar.</span></li>
+<li><strong>Confirmamos</strong><span>Respondemos com disponibilidade e preço.</span></li>
+<li><strong>Retire na loja</strong><span>Combine o horário e pegue sua encomenda separada.</span></li>
+</ol>
+<a class="btn" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20loja%20de%20bairro%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Fazer encomenda</a>
+</div>
+</div>
+</section>
+
+<section class="sec about" id="sobre" aria-labelledby="a">
+<div class="wrap">
+<div class="txt" data-scroll="rise">
+<h2 id="a">Sobre</h2>
+<p>O Empório Graúna reúne em um só lugar o que a vizinhança costuma procurar: presentes para ocasiões do dia a dia, utilidades para a casa e produtos regionais escolhidos com cuidado.</p>
+<p>Se não estiver na prateleira, é só perguntar. Fazemos a encomenda.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="contato" aria-labelledby="h" style="padding-top:0">
+<div class="wrap info">
+<div class="card" data-scroll="rise">
+<h3 id="h">Horário de atendimento</h3>
+<table>
+<caption class="sr">Horário de atendimento</caption>
+<tbody><tr><th scope="row">Segunda a sexta</th><td>9h às 19h</td></tr>
+<tr><th scope="row">Sábado</th><td>9h às 14h</td></tr>
+<tr class="closed"><th scope="row">Domingo</th><td>Fechado</td></tr>
+</tbody></table>
+</div>
+<div class="card" data-scroll="rise">
+<h3>Endereço</h3>
+<p class="addr">Endereço de demonstração · Curitiba – PR</p>
+<div class="map" role="img" aria-label="Mapa esquemático com a localização da loja"><i class="h1"></i><i class="h2"></i><i class="v1"></i><i class="v2"></i><i class="dg"></i><i class="pin"></i></div>
+<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Curitiba+PR" target="_blank" rel="noopener">Ver rota no Google Maps</a>
+</div>
+</div>
+</section>
+
+<section class="cta" aria-labelledby="c">
+<div class="wrap">
+<h2 id="c">Procurando algo específico?</h2>
+<p>Pergunte pelo WhatsApp. Separamos para você retirar.</p>
+<a class="btn" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20loja%20de%20bairro%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Perguntar pelo WhatsApp</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<strong>Empório Graúna</strong>
+<p>Negócio fictício, criado como demonstração pela Tolentino Digital.</p>
+<a href="../index.html#modelos">← Voltar para a Tolentino Digital</a>
+<p class="credito">Foto da capa: <a href="https://commons.wikimedia.org/wiki/File:Sabor_Espana_shop_interior_Cala_Millor.jpg" target="_blank" rel="noopener">Steffen Mokosch</a>, CC BY-SA 4.0, via Wikimedia Commons.</p>
+</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20loja%20de%20bairro%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio" aria-label="Falar no WhatsApp"><span class="wa-ico" aria-hidden="true"></span></a>
+
+<script>
+(function(){var d=document.documentElement;if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('js');var E=[].slice.call(document.querySelectorAll('[data-scroll]')),V=new Set(E),q=0;function u(){q=0;var h=innerHeight;V.forEach(function(e){var r=e.getBoundingClientRect(),p=(h-r.top)/(h+r.height);e.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3))})}function s(){q||(q=requestAnimationFrame(u))}var o=new IntersectionObserver(function(l){l.forEach(function(i){i.isIntersecting?V.add(i.target):V.delete(i.target)});s()},{rootMargin:'10% 0px'});E.forEach(function(e){o.observe(e)});addEventListener('scroll',s,{passive:true});addEventListener('resize',s);u()})();
+</script>
+</body>
+</html>
