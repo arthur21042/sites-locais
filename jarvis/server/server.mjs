@@ -202,12 +202,30 @@ async function handleTts(req, res) {
   Readable.fromWeb(r.body).on("error", () => res.destroy()).pipe(res);
 }
 
+// Só aceita pedidos endereçados a esta máquina. Bloqueia DNS rebinding (um site
+// que aponta o próprio domínio para 127.0.0.1) e pedidos de outras origens.
+const HOSTS_OK = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, `[::1]:${PORT}`]);
+function hostOk(req) {
+  return HOSTS_OK.has(String(req.headers.host || "").toLowerCase());
+}
+function origemOk(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true; // navegadores sempre mandam Origin em POST de outra página
+  try {
+    return HOSTS_OK.has(new URL(origin).host.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const t0 = Date.now();
   const url = new URL(req.url, "http://localhost");
   const route = url.pathname;
   res.on("close", () => console.log(`${req.method} ${route} ${res.statusCode} ${Date.now() - t0}ms`));
   try {
+    if (!hostOk(req)) return sendJson(res, 403, { error: "Host não permitido." });
+    if (req.method === "POST" && !origemOk(req)) return sendJson(res, 403, { error: "Origem não permitida." });
     if (req.method === "GET" && route === "/") {
       const html = await fs.promises.readFile(INDEX_FILE);
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
