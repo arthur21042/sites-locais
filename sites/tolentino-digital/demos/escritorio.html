@@ -1,65 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<style>
-:root { --bg: oklch(97% .005 90); --ink: oklch(22% .02 260); --accent: oklch(38% .08 260); --accent-ink: oklch(98% .005 90); --muted: oklch(42% .02 260); --card: oklch(99.5% .003 90); --rule: oklch(86% .015 260); }
-.t-es { --r: 4px; }
-.t-es .hero { padding: 44px 0 64px; border-bottom: 1px solid var(--rule); }
-.t-es .hero .wrap { display: grid; gap: 36px; align-items: center; }
-.t-es .hero .wrap > div:first-child { display: grid; gap: 18px; justify-items: start; }
-.t-es .eyebrow { font: 600 .85rem var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-.t-es h1 { font-weight: 700; color: var(--accent); font-size: clamp(2.3rem,10vw,4.6rem); }
-.t-es .lede { color: var(--ink); }
-.ledger { position: relative; height: 300px; background: repeating-linear-gradient(0deg,transparent 0 35px,var(--rule) 35px 36px),linear-gradient(90deg,transparent 0 60%,var(--rule) 60% calc(60% + 1px),transparent calc(60% + 1px) 80%,var(--rule) 80% calc(80% + 1px),transparent calc(80% + 1px)); border-top: 6px solid var(--accent); overflow: clip; }
-.ledger::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; width: 2px; background: color-mix(in oklch,var(--accent) 55%,transparent); }
-.ledger i { position: absolute; left: 62px; height: 8px; border-radius: 4px; background: color-mix(in oklch,var(--ink) 22%,transparent); }
-.ledger i:nth-child(1) { top: 46px; width: 34%; }
-.ledger i:nth-child(2) { top: 82px; width: 42%; }
-.ledger i:nth-child(3) { top: 118px; width: 28%; }
-.ledger i:nth-child(4) { top: 154px; width: 38%; }
-.ledger i:nth-child(5) { top: 190px; width: 32%; }
-.ledger i:nth-child(6) { top: 226px; width: 40%; }
-.ledger b { position: absolute; right: 6%; width: 12%; height: 8px; border-radius: 4px; background: var(--accent); }
-.ledger b:nth-of-type(1) { top: 46px; }
-.ledger b:nth-of-type(2) { top: 118px; width: 9%; }
-.ledger b:nth-of-type(3) { top: 190px; width: 14%; }
-.ledger b:nth-of-type(4) { top: 262px; width: 11%; }
-@media (min-width: 820px) {
-  .t-es .hero .wrap { grid-template-columns: 1.2fr .8fr; }
-  .ledger { height: 380px; }
-}
-.t-es .sec h2 { font-weight: 700; color: var(--accent); }
-.t-es .svc { gap: 0; border-top: 2px solid var(--accent); }
-.t-es .svc li { display: grid; grid-template-columns: 36px 1fr; gap: 2px 12px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-.t-es .svc .no { font: 600 1rem/1.6 var(--display); color: var(--muted); }
-.t-es .svc b { font: 700 1.2rem/1.3 var(--display); display: block; }
-.t-es .svc .price { grid-column: 2; color: var(--accent); }
-@media (min-width: 700px) {
-  .t-es .svc li { grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 4px 16px; }
-  .t-es .svc .price { grid-column: auto; }
-}
-.t-es .about { background: var(--card); border-block: 1px solid var(--rule); }
-.t-es .about .wrap { display: grid; gap: 32px; }
-.t-es .about .txt p { max-width: 52ch; }
-.how { list-style: none; padding: 0; counter-reset: h; display: grid; gap: 0; border-top: 2px solid var(--accent); }
-.how li { counter-increment: h; padding: 16px 0 16px 48px; position: relative; border-bottom: 1px solid var(--rule); }
-.how li::before { content: counter(h); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 700 1rem var(--display); }
-.how strong { display: block; font: 700 1.15rem var(--display); }
-.how span { color: var(--muted); }
-@media (min-width: 820px) {
-  .t-es .about .wrap { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-}
-.t-es .card { border-top: 4px solid var(--accent); }
-@media (min-width: 760px) {
-  .t-es .info { grid-template-columns: 1fr 1fr; }
-}
-.t-es .cta { background: var(--accent); }
-.t-es .cta h2 { font-weight: 700; }
-</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prado Contabilidade · Escritório de contabilidade em Curitiba (demonstração)</title>
 <meta name="description" content="Demonstração de site de uma página para escritório de contabilidade em Curitiba: serviços, preços, horários, mapa e contato pelo WhatsApp.">
+<style>
+:root{--bg:oklch(97% .005 90);--ink:oklch(22% .02 260);--accent:oklch(38% .08 260);--accent-ink:oklch(98% .005 90);--muted:oklch(42% .02 260);--card:oklch(99.5% .003 90);--rule:oklch(86% .015 260)}
+.t-es{--r:4px}
+.t-es .hero{padding:44px 0 64px;border-bottom:1px solid var(--rule)}
+.t-es .hero .wrap{display:grid;gap:36px;align-items:center}
+.t-es .hero .wrap>div:first-child{display:grid;gap:18px;justify-items:start}
+.t-es .eyebrow{font:600 .85rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.t-es h1{font-weight:700;color:var(--accent);font-size:clamp(2.3rem,10vw,4.6rem)}
+.t-es .lede{color:var(--ink)}
+.ledger{position:relative;height:300px;background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--accent);overflow:clip;
+background-image:repeating-linear-gradient(0deg,transparent 0 35px,var(--rule) 35px 36px),linear-gradient(90deg,transparent 0 60%,var(--rule) 60% calc(60% + 1px),transparent calc(60% + 1px) 80%,var(--rule) 80% calc(80% + 1px),transparent calc(80% + 1px))}
+.ledger::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:color-mix(in oklch,var(--accent) 55%,transparent)}
+.ledger i{position:absolute;left:62px;height:8px;border-radius:4px;background:color-mix(in oklch,var(--ink) 22%,transparent)}
+.ledger i:nth-child(1){top:46px;width:34%}
+.ledger i:nth-child(2){top:82px;width:42%}
+.ledger i:nth-child(3){top:118px;width:28%}
+.ledger i:nth-child(4){top:154px;width:38%}
+.ledger i:nth-child(5){top:190px;width:32%}
+.ledger i:nth-child(6){top:226px;width:40%}
+.ledger b{position:absolute;right:6%;width:12%;height:8px;border-radius:4px;background:var(--accent)}
+.ledger b:nth-of-type(1){top:46px}.ledger b:nth-of-type(2){top:118px;width:9%}.ledger b:nth-of-type(3){top:190px;width:14%}.ledger b:nth-of-type(4){top:262px;width:11%}
+@media(min-width:820px){.t-es .hero .wrap{grid-template-columns:1.2fr .8fr}.ledger{height:380px}}
+
+.t-es .sec h2{font-weight:700;color:var(--accent)}
+.t-es .svc{gap:0;border-top:2px solid var(--accent)}
+.t-es .svc li{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.t-es .svc .no{font:600 1rem/1.6 var(--display);color:var(--muted)}
+.t-es .svc b{font:700 1.2rem/1.3 var(--display);display:block}
+.t-es .svc .price{grid-column:2;color:var(--accent)}
+@media(min-width:700px){.t-es .svc li{grid-template-columns:56px 1fr auto;align-items:baseline;gap:4px 16px}.t-es .svc .price{grid-column:auto}}
+
+.t-es .about{background:var(--card);border-block:1px solid var(--rule)}
+.t-es .about .wrap{display:grid;gap:32px}
+.t-es .about .txt p{max-width:52ch}
+.how{list-style:none;padding:0;counter-reset:h;display:grid;gap:0;border-top:2px solid var(--accent)}
+.how li{counter-increment:h;padding:16px 0 16px 48px;position:relative;border-bottom:1px solid var(--rule)}
+.how li::before{content:counter(h);position:absolute;left:0;top:14px;width:32px;height:32px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:700 1rem var(--display)}
+.how strong{display:block;font:700 1.15rem var(--display)}
+.how span{color:var(--muted)}
+@media(min-width:820px){.t-es .about .wrap{grid-template-columns:1fr 1fr;gap:72px;align-items:start}}
+
+.t-es .card{border:1px solid var(--rule);border-top:4px solid var(--accent)}
+@media(min-width:760px){.t-es .info{grid-template-columns:1fr 1fr}}
+.t-es .cta{background:var(--accent)}
+.t-es .cta h2{font-weight:700}
+</style>
 <link rel="stylesheet" href="demo.css">
 <script src="capa.js"></script>
 </head>
@@ -73,7 +64,7 @@
 <main>
 <section class="hero com-foto" aria-labelledby="t">
 <nav class="capa-nav" aria-label="Menu do site"><a class="capa-marca" href="#t">Prado Contabilidade</a><span class="capa-links"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></span><a class="capa-agenda" href="https://wa.me/5544991747528?text=Oi%2C%20vi%20a%20demo%20de%20escrit%C3%B3rio%20de%20contabilidade%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio">Fale conosco</a></nav>
-<figure class="capa-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg/960px-Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg" alt="" fetchpriority="high" style="object-position:40% 50%"></figure>
+<figure class="capa-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg/960px-Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg/960px-Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg/1920px-Businessman_working_and_writing_notes_in_office_%28Unsplash%29.jpg 1920w" sizes="100vw" alt="" fetchpriority="high" style="object-position:40% 50%"></figure>
 <div class="wrap">
 <div>
 <span class="eyebrow">Escritório de contabilidade</span>
@@ -120,10 +111,10 @@
 <h3 id="h">Horário de atendimento</h3>
 <table>
 <caption class="sr">Horário de atendimento</caption>
-<tbody><tr><th scope="row">Segunda a sexta</th><td>8h30 às 17h30</td></tr>
+<tr><th scope="row">Segunda a sexta</th><td>8h30 às 17h30</td></tr>
 <tr class="closed"><th scope="row">Sábado</th><td>Fechado</td></tr>
 <tr class="closed"><th scope="row">Domingo</th><td>Fechado</td></tr>
-</tbody></table>
+</table>
 </div>
 <div class="card" data-scroll="rise">
 <h3>Endereço</h3>
