@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bloqueia commit com chaves/segredos nos arquivos em stage.
+root="$(git rev-parse --show-toplevel)"
+cd "$root" || exit 1
+node empresa/gerente/verificar-segredos.mjs --staged || {
+  echo "Commit bloqueado: possível segredo encontrado. Remova e revogue a chave." >&2
+  exit 1
+}

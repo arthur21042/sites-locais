@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<style>
+  :root{--c:#37e6ff;--c2:#0a8fb3;--warn:#ffb347;--bg:#02070d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--c);font-family:"Consolas","Courier New",monospace;overflow:hidden}
+  canvas#holo{position:fixed;inset:0;width:100%;height:100%}
+  .scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(55,230,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+  .vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75))}
+  .panel{position:fixed;border:1px solid rgba(55,230,255,.35);background:rgba(4,22,32,.55);backdrop-filter:blur(3px);padding:12px 14px;font-size:12px;line-height:1.5;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));box-shadow:0 0 18px rgba(55,230,255,.12) inset}
+  .panel h3{font-size:11px;letter-spacing:.25em;color:var(--c2);margin-bottom:8px;font-weight:normal;border-bottom:1px solid rgba(55,230,255,.2);padding-bottom:4px}
+  #tl{top:18px;left:18px;width:250px}
+  #tr{top:18px;right:18px;width:250px;text-align:right}
+  #bl{bottom:18px;left:18px;width:340px;height:230px;display:flex;flex-direction:column}
+  #br{bottom:18px;right:18px;width:300px}
+  #log{flex:1;overflow:auto;font-size:12px}
+  #log p{margin-bottom:6px}
+  #log .me{color:#9be9ff}#log .jv{color:var(--c)}#log .sys{color:var(--warn)}
+  #clock{font-size:34px;letter-spacing:.08em;text-shadow:0 0 12px var(--c)}
+  #title{position:fixed;top:22px;left:50%;transform:translateX(-50%);letter-spacing:.7em;font-size:15px;text-shadow:0 0 14px var(--c)}
+  #state{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);letter-spacing:.3em;font-size:13px;text-align:center;width:min(640px,90vw)}
+  #state small{display:block;letter-spacing:.05em;color:#9be9ff;margin-top:8px;font-size:13px;min-height:18px}
+  #ptt{position:fixed;bottom:44px;left:50%;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;border:2px solid var(--c);background:rgba(55,230,255,.08);
+    color:var(--c);font:inherit;font-size:11px;letter-spacing:.15em;cursor:pointer;box-shadow:0 0 20px rgba(55,230,255,.35),inset 0 0 20px rgba(55,230,255,.15);transition:.15s}
+  #ptt.on{background:rgba(255,179,71,.2);border-color:var(--warn);color:var(--warn);box-shadow:0 0 35px rgba(255,179,71,.6);transform:translateX(-50%) scale(1.1)}
+  #typed{margin-top:8px;display:flex;gap:6px}
+  #typed input{flex:1;background:rgba(0,0,0,.4);border:1px solid rgba(55,230,255,.3);color:var(--c);font:inherit;padding:5px 8px;outline:none}
+  button.mini{background:transparent;border:1px solid rgba(55,230,255,.4);color:var(--c);font:inherit;font-size:11px;padding:4px 8px;cursor:pointer}
+  button.mini:hover{background:rgba(55,230,255,.15)}
+  .row{display:flex;justify-content:space-between;margin:2px 0}
+  .bar{height:5px;background:rgba(55,230,255,.15);margin-bottom:6px}.bar i{display:block;height:100%;background:var(--c);box-shadow:0 0 8px var(--c);transition:width .3s}
+  .warn{color:var(--warn)}
+  @media(max-width:900px){#tl,#tr{display:none}#bl{width:calc(100% - 36px);height:150px;bottom:150px}#br{display:none}#state{bottom:316px}}
+</style>
+</head>
+<body>
+<canvas id="holo"></canvas>
+<div class="scan"></div><div class="vig"></div>
+<div id="title">J.A.R.V.I.S.</div>
+
+<div class="panel" id="tl"><h3>SISTEMA</h3>
+  <div class="row"><span>NÚCLEO</span><span id="s-core">ONLINE</span></div>
+  <div class="row"><span>MICROFONE</span><span id="s-mic">—</span></div>
+  <div class="row"><span>RECONHECIMENTO</span><span id="s-sr">—</span></div>
+  <div class="row"><span>SÍNTESE DE VOZ</span><span id="s-tts">—</span></div>
+  <div class="row"><span>CÉREBRO IA</span><span class="warn" id="s-ai">OFFLINE (v0)</span></div>
+  <div class="row"><span>VOZ ELEVENLABS</span><span class="warn" id="s-el">OFF</span></div>
+  <div class="row"><span>GASTO MÊS</span><span id="s-usd">—</span></div>
+  <h3 style="margin-top:12px">NÍVEL DE ÁUDIO</h3><div class="bar"><i id="lvl" style="width:0"></i></div>
+</div>
+
+<div class="panel" id="tr"><h3>HORA LOCAL</h3><div id="clock">--:--:--</div><div id="date" style="color:#9be9ff"></div></div>
+
+<div class="panel" id="bl"><h3>REGISTRO</h3><div id="log"></div>
+  <div id="typed"><input id="txt" placeholder="ou digite e Enter..." autocomplete="off"><button class="mini" id="mute">VOZ: ON</button></div>
+</div>
+
+<div class="panel" id="br"><h3 id="br-h">COMANDOS (v0, locais)</h3>
+  <div id="br-b">“hora” · “data” · “novidades” · “quem é você” · “status” · “diga olá” · “conselho”<br><br>
+  <span class="warn">Aviso:</span> sem IA ainda. Isto testa só voz + interface.<br>Rode jarvis/server para ligar a IA.</div>
+</div>
+
+<div id="state"><span id="st">EM ESPERA</span><small id="heard"></small></div>
+<button id="ptt">SEGURE<br>ESPAÇO</button>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('holo'),g=cv.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',rs);rs();
+
+// ---- estado ----
+let mode='idle';            // idle | listening | thinking | speaking
+let level=0,target=0,t=0;
+let voiceOn=true;
+const state={idle:'EM ESPERA',listening:'OUVINDO...',thinking:'PROCESSANDO...',speaking:'FALANDO...'};
+function setMode(m){mode=m;$('st').textContent=state[m];$('ptt').classList.toggle('on',m==='listening')}
+
+// ---- holograma: globo wireframe + anéis + reator ----
+const pts=[];
+for(let i=0;i<260;i++){const u=Math.acos(1-2*(i+.5)/260),v=Math.PI*(1+Math.sqrt(5))*i;pts.push([Math.sin(u)*Math.cos(v),Math.cos(u),Math.sin(u)*Math.sin(v)])}
+const part=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.3+.05,r:Math.random()*1.4+.4}));
+function rot(p,a,b){let [x,y,z]=p;let c=Math.cos(a),s=Math.sin(a);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(b);s=Math.sin(b);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z]}
+function col(a,warn){return (mode==='listening'?`rgba(255,179,71,${a})`:`rgba(55,230,255,${a})`)}
+function draw(){
+  t+=.016;level+=(target-level)*.15;
+  g.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2-20,R=Math.min(W,H)*.22*(1+level*.12);
+  // partículas
+  g.fillStyle='rgba(55,230,255,.35)';
+  for(const p of part){p.y-=p.s*.0015;if(p.y<0)p.y=1;g.beginPath();g.arc(p.x*W,p.y*H,p.r,0,7);g.fill()}
+  // brilho central
+  const gr=g.createRadialGradient(cx,cy,R*.1,cx,cy,R*2.2);
+  gr.addColorStop(0,col(.18+level*.25));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  // anéis
+  const ring=(r,w,dash,sp,a)=>{g.save();g.translate(cx,cy);g.rotate(t*sp);g.strokeStyle=col(a);g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();g.restore()};
+  ring(R*1.55,1,[2,8],.15,.5);ring(R*1.7,2,[60,30,10,30],-.25,.6);ring(R*1.95,1,[4,6],.1,.35);
+  ring(R*2.15,1,[200,40],-.06,.3);
+  // marcações
+  g.save();g.translate(cx,cy);g.strokeStyle=col(.5);g.lineWidth=1;
+  for(let i=0;i<72;i++){const a=i/72*Math.PI*2+t*.05,l=i%6?5:11;g.beginPath();g.moveTo(Math.cos(a)*R*2.3,Math.sin(a)*R*2.3);g.lineTo(Math.cos(a)*(R*2.3+l),Math.sin(a)*(R*2.3+l));g.stroke()}
+  g.restore();
+  // globo
+  const ry=t*.35,rx=.4;
+  const pr=pts.map(p=>{const q=rot(p,ry,rx);const k=1/(1.6-q[2]*.5);return[cx+q[0]*R*k*1.5,cy+q[1]*R*k*1.5,q[2]]});
+  g.lineWidth=.6;
+  for(let i=0;i<pr.length;i++){for(let j=i+1;j<pr.length;j+=1){
+    const dx=pr[i][0]-pr[j][0],dy=pr[i][1]-pr[j][1],d=dx*dx+dy*dy;
+    if(d<R*R*.045){g.strokeStyle=col(.12+(pr[i][2]+1)*.1);g.beginPath();g.moveTo(pr[i][0],pr[i][1]);g.lineTo(pr[j][0],pr[j][1]);g.stroke()}}}
+  for(const p of pr){g.fillStyle=col(.4+(p[2]+1)*.3);g.beginPath();g.arc(p[0],p[1],1.4+(p[2]+1)*.9,0,7);g.fill()}
+  // onda de áudio circular
+  g.save();g.translate(cx,cy);g.strokeStyle=col(.9);g.lineWidth=2;g.shadowColor=mode==='listening'?'#ffb347':'#37e6ff';g.shadowBlur=14;
+  g.beginPath();const N=120;
+  for(let i=0;i<=N;i++){const a=i/N*Math.PI*2;const w=Math.sin(a*7+t*4)*Math.sin(a*3-t*2)*level*R*.18+(mode==='thinking'?Math.sin(a*12+t*9)*4:0);
+    const rr=R*1.28+w;const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();g.restore();
+  requestAnimationFrame(draw)
+}
+draw();
+
+// ---- relógio ----
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR');$('date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase()}
+setInterval(tick,1000);tick();
+
+// ---- registro ----
+function log(who,txt){const p=document.createElement('p');p.className=who;p.textContent=(who==='me'?'> ':who==='jv'?'J: ':'# ')+txt;$('log').appendChild(p);$('log').scrollTop=1e9}
+
+// ---- voz: síntese ----
+const synth=window.speechSynthesis;let ptVoice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();ptVoice=v.find(x=>/pt-BR/i.test(x.lang)&&/natural|google|francisca|antonio|thalita/i.test(x.name))||v.find(x=>/^pt/i.test(x.lang))||null;
+  $('s-tts').textContent=synth?(ptVoice?'OK ('+ptVoice.name.slice(0,18)+')':'SEM VOZ PT-BR'):'INDISPONÍVEL';
+  if(synth&&!ptVoice)$('s-tts').className='warn'}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}else $('s-tts').textContent='INDISPONÍVEL';
+let pulse;
+let ai={on:false,tts:false,model:''};
+let history=[];
+let ac,an,buf;               // contexto de áudio compartilhado (microfone + voz do Jarvis)
+let ttsWarned=false,curAudio=null,curSrc=null,voiceAn=null,vbuf=null,speakSeq=0;
+function ensureAC(){
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  return ac}
+function stopSpeaking(){
+  speakSeq++;
+  if(synth)synth.cancel();
+  if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+  clearInterval(pulse);
+  if(mode==='speaking'){target=0;setMode('idle')}}
+function browserSpeak(txt){
+  if(!synth){setMode('idle');return}
+  synth.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';if(ptVoice)u.voice=ptVoice;u.rate=1.02;u.pitch=.9;
+  u.onstart=()=>{setMode('speaking');clearInterval(pulse);pulse=setInterval(()=>{target=.25+Math.random()*.6},90)};
+  u.onend=u.onerror=()=>{clearInterval(pulse);target=0;setMode('idle')};
+  synth.speak(u)}
+function voiceMeter(){
+  if(!curAudio||!voiceAn)return;
+  voiceAn.getByteTimeDomainData(vbuf);let s=0;for(const v of vbuf)s+=(v-128)*(v-128);
+  const rms=Math.sqrt(s/vbuf.length)/40;
+  if(mode==='speaking')target=Math.min(1,rms*2.2);
+  requestAnimationFrame(voiceMeter)}
+async function elSpeak(txt,seq){
+  const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
+  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
+  const blob=await r.blob();
+  if(seq!==speakSeq)return;
+  const ctx=ensureAC();
+  await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,1500))]);
+  if(ctx.state!=='running')throw new Error('áudio bloqueado pelo navegador');
+  if(!voiceAn){voiceAn=ctx.createAnalyser();voiceAn.fftSize=512;vbuf=new Uint8Array(voiceAn.fftSize);voiceAn.connect(ctx.destination)}
+  const a=new Audio();a.src=URL.createObjectURL(blob);
+  const src=ctx.createMediaElementSource(a);src.connect(voiceAn);
+  curAudio=a;
+  a.onended=a.onerror=()=>{if(curAudio===a){curAudio=null;target=0;setMode('idle')}URL.revokeObjectURL(a.src);try{src.disconnect()}catch(e){}};
+  setMode('speaking');await a.play();voiceMeter()}
+function speak(txt){
+  log('jv',txt);
+  if(!voiceOn){setMode('idle');return}
+  stopSpeaking();const seq=speakSeq;
+  if(ai.tts&&ac){
+    elSpeak(txt,seq).catch(e=>{
+      if(seq!==speakSeq)return;
+      if(!ttsWarned){ttsWarned=true;log('sys','Voz ElevenLabs falhou ('+e.message+'). Usando a voz do navegador.')}
+      browserSpeak(txt)});
+  }else browserSpeak(txt)}
+
+// ---- voz: reconhecimento ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='';
+if(!SR){$('s-sr').textContent='USE CHROME/EDGE';$('s-sr').className='warn'}else{
+  $('s-sr').textContent='OK';rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.continuous=true;
+  rec.onresult=e=>{heard='';for(const r of e.results)heard+=r[0].transcript;$('heard').textContent=heard};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('s-mic').textContent='NEGADO';$('s-mic').className='warn';log('sys','Microfone bloqueado. Libere no cadeado da barra de endereço.')}else if(e.error!=='no-speech'&&e.error!=='aborted')log('sys','Erro de voz: '+e.error)};
+  rec.onend=()=>{if(listening){listening=false;finish()}}}
+
+// ---- microfone (só para a onda reagir; o AudioContext é compartilhado, declarado acima) ----
+let micReady=false;
+async function initMic(){
+  ensureAC();
+  if(micReady)return;
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    micReady=true;an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(s).connect(an);buf=new Uint8Array(an.fftSize);
+    $('s-mic').textContent='OK';meter()}catch(e){$('s-mic').textContent='NEGADO';$('s-mic').className='warn';log('sys','Sem acesso ao microfone: '+e.name)}}
+function meter(){if(an){an.getByteTimeDomainData(buf);let s=0;for(const v of buf)s+=(v-128)*(v-128);const rms=Math.sqrt(s/buf.length)/40;
+  if(mode==='listening')target=Math.min(1,rms*2);$('lvl').style.width=Math.min(100,rms*140)+'%'}requestAnimationFrame(meter)}
+
+let listening=false;
+async function startListen(){
+  if(listening||mode==='thinking')return;
+  stopSpeaking();
+  await initMic();
+  if(!rec){log('sys','Este navegador não tem reconhecimento de voz. Use Chrome ou Edge, ou digite.');return}
+  heard='';$('heard').textContent='';listening=true;setMode('listening');try{rec.start()}catch(e){}}
+function stopListen(){if(!listening)return;try{rec.stop()}catch(e){}setTimeout(()=>{if(listening){listening=false;finish()}},700)}
+function finish(){target=0;const q=heard.trim();$('heard').textContent='';if(!q){setMode('idle');return}handle(q)}
+
+// ---- cérebro v0: comandos locais (NÃO é IA) ----
+const conselhos=[
+ 'Antes de construir mais coisas, defina qual é o primeiro cliente do site. Hoje o repositório tem mais ferramentas do que produto.',
+ 'Você instalou centenas de skills e o site continua vazio. O gargalo não é ferramenta, é decidir o que entregar primeiro.',
+ 'Tarefas que você repete toda semana são as que valem automatizar. Me diga as três primeiras e eu parto delas.'];
+function localHandle(q,quiet){
+  if(!quiet)log('me',q);setMode('thinking');
+  const n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  setTimeout(()=>{
+    let r;
+    if(/\bhora/.test(n))r='São '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
+    else if(/\bdata|que dia/.test(n))r='Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'.';
+    else if(/quem (e|eh) voce|quem e voce|seu nome/.test(n))r='Sou o Jarvis, versão zero. Por enquanto só entendo comandos fixos. A inteligência de verdade entra na próxima etapa.';
+    else if(/novidade|noticia|projeto/.test(n))r='As novidades reais vêm do histórico do Git, e esta tela ainda não está ligada a ele. No Claude Code, use barra jarvis novidades.';
+    else if(/status|sistema/.test(n))r='Interface online. Voz '+(rec?'disponível':'indisponível')+'. Cérebro de IA desligado.';
+    else if(/ola|oi\b|bom dia|boa tarde|boa noite/.test(n))r='Olá. Estou ouvindo, mas ainda sou limitado. Pode testar a hora, a data ou pedir um conselho.';
+    else if(/conselho|opiniao|o que acha/.test(n))r=conselhos[Math.floor(Math.random()*conselhos.length)];
+    else r='Não entendi "'+q+'". Nesta versão eu só reconheço poucos comandos fixos. Ainda não tenho IA conectada.';
+    speak(r);if(!voiceOn||!synth)setMode('idle')
+  },500)}
+
+async function handle(q){
+  ensureAC();stopSpeaking();
+  if(!ai.on)return localHandle(q);
+  if(/^\s*limpar\s*[.!]?\s*$/i.test(q)){log('me',q);history=[];log('sys','Conversa apagada.');setMode('idle');return}
+  log('me',q);setMode('thinking');
+  history.push({role:'user',content:q});
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    history.push({role:'assistant',content:j.text});
+    if(history.length>40)history=history.slice(-40);
+    speak(j.text);
+    if(!voiceOn)setMode('idle');
+    refreshStatus();
+  }catch(e){
+    history.pop();
+    log('sys','Erro da IA: '+e.message+'. Usando comandos locais.');
+    localHandle(q,true);
+  }}
+
+// ---- controles ----
+const ptt=$('ptt');
+ptt.addEventListener('pointerdown',e=>{e.preventDefault();ensureAC();startListen()});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>ptt.addEventListener(ev,stopListen));
+addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement!==$('txt')&&!e.repeat){e.preventDefault();ensureAC();startListen()}});
+addEventListener('keyup',e=>{if(e.code==='Space'&&document.activeElement!==$('txt')){e.preventDefault();stopListen()}});
+$('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){ensureAC();const v=e.target.value;e.target.value='';handle(v)}});
+$('mute').onclick=()=>{voiceOn=!voiceOn;$('mute').textContent='VOZ: '+(voiceOn?'ON':'OFF');if(!voiceOn)stopSpeaking()};
+
+// ---- status do servidor (só quando servido por http) ----
+function renderStatus(){
+  const a=$('s-ai');a.textContent=ai.on?'ONLINE ('+ai.model+')':'OFFLINE (v0)';a.className=ai.on?'':'warn';
+  const e=$('s-el');e.textContent=ai.tts?'ON':'OFF';e.className=ai.tts?'':'warn';
+  $('s-usd').textContent=(ai.on||ai.tts)?'US$ '+ai.spent.toFixed(2)+' / '+ai.cap:'—';
+  $('br-h').textContent=ai.on?'COMANDOS':'COMANDOS (v0, locais)';
+  if(ai.on)$('br-b').innerHTML="Fale naturalmente. 'limpar' apaga a conversa.";}
+ai.spent=0;ai.cap=0;
+async function refreshStatus(){
+  if(!/^http/.test(location.protocol))return false;
+  try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)return false;const j=await r.json();
+    ai={on:!!j.ai,tts:!!j.tts,model:j.model||'',spent:j.spentUsd||0,cap:j.capUsd||0};renderStatus();return true}catch(e){return false}}
+
+log('sys','Interface iniciada. Segure ESPAÇO (ou o botão) e fale.');
+refreshStatus().then(()=>{setTimeout(()=>speak(ai.on?'Jarvis online.':'Jarvis online. Versão de teste.'),400)});
+})();
+</script>
+</body>
+</html>

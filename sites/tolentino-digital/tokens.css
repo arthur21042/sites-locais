@@ -1,0 +1,68 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.6rem, 4.4vw + 1rem, 4.75rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3rem);
+  --text-price: clamp(3.75rem, 7vw, 6.5rem); --text-roll: clamp(2rem, 4.2vw, 3.75rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-unfold: 1400ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1200px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 112px; --section-gap: 136px; --section-gap-l: 168px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Identidade Tolentino Digital (logo e banner de perfil): azul-marinho profundo, azul do "em uma página" e ciano da logo. */
+  --color-paper: #08111f; --color-paper-2: #0e1b31; --color-paper-3: #152744;
+  --color-ink: #eef4ff; --color-ink-2: #c6d4ec; --color-muted: #9db0d0;
+  --color-rule: #22375c; --color-grade: oklch(72% 0.14 245 / 0.07);
+  /* Azul da marca: destaque, foco e ação. */
+  --color-accent: #4fb2ff; --color-accent-ink: #061021; --color-focus: #7cc8ff;
+  /* Cores de apoio que combinam com a logo: ciano (o fim do degradê do TD) e azul royal (o começo). */
+  --color-ciano: #34d6f2; --color-royal: #3d74ff; --color-ambar: #ffc46b;
+  --color-logo-fundo: #0f1525; --color-preto: #000; --color-logo-texto: #f4f7fc;
+  /* cores tiradas da foto de perfil das redes */
+  --color-logo-azul: #1d55e8; --color-logo-meio: #2a86e2; --color-logo-ciano: #46d6e6; --color-logo-digital: #35bfdd; --color-logo-reflexo: #bff3ff4d; --color-logo-luz: #2f9bff;
+  /* Faixa clara para as seções de leitura: branco azulado. */
+  --color-mist: #f3f7fd; --color-mist-2: #dbe5f3; --color-mist-ink: #08111f; --color-mist-muted: #46587a;
+  /* Botões: laranja/âmbar quente (o resto do site continua azul). */
+  --color-botao-1: #ffa63d; --color-botao-2: #ff7a1a; --color-botao-hover: #ffc680; --color-botao-ink: #1a0d02; --color-botao-brilho: oklch(78% 0.16 65 / 0.4);
+  --color-whats: #25d366; --color-whats-2: #1fbf8f; --color-whats-ink: #04210f; --color-whats-anel: oklch(76% 0.17 150 / 0.55);
+  --color-map: oklch(88% 0.05 220); --color-pin: oklch(64% 0.16 25);
+  --color-shadow: oklch(10% 0.03 255 / 0.6); --color-shadow-soft: oklch(10% 0.03 255 / 0.3);
+  /* Metal azulado dos preços: brilho claro, corpo marinho, aresta quase preta. */
+  --color-metal-claro: #7d9ccc; --color-metal: #1c3566; --color-metal-escuro: #060f22; --color-metal-reflexo: oklch(100% 0 0 / 0.9);
+  /* "brilho-limao" mantém o nome antigo, agora é o brilho azul da marca. */
+  --color-brilho: oklch(100% 0 0 / 0.38); --color-brilho-limao: oklch(72% 0.15 245 / 0.38);
+  --color-brilho-ciano: oklch(82% 0.13 210 / 0.3); --color-brilho-royal: oklch(58% 0.2 265 / 0.35);
+  /* Manchas de cor suaves nas faixas claras. */
+  --color-tinta-azul: oklch(80% 0.1 245 / 0.3); --color-tinta-ciano: oklch(86% 0.09 210 / 0.35); --color-tinta-ambar: oklch(88% 0.09 75 / 0.3);
+  --color-nav-fundo: oklch(15% 0.04 255 / 0.92);
+  /* Ação: o azul da marca, mais claro no hover. */
+  --color-acao: #4fb2ff; --color-acao-hover: #85cbff; --color-acao-ink: #061021;
+  /* Amostra na tela do celular: degradê azul para ciano. */
+  --color-vivo-1: #4fb2ff; --color-vivo-2: #34d6f2; --color-vivo-ink: #061021;
+  /* Celular: titânio, vidro traseiro, peças internas, tela. */
+  --color-titanio-claro: oklch(84% 0.008 250); --color-titanio: oklch(62% 0.012 250); --color-titanio-escuro: oklch(36% 0.012 255);
+  --color-vidro-tras: oklch(31% 0.025 255); --color-vidro-tras-2: oklch(40% 0.03 250);
+  --color-lente: oklch(13% 0.02 260); --color-lente-aro: oklch(58% 0.01 250); --color-lente-brilho: oklch(70% 0.08 260);
+  --color-placa: oklch(27% 0.035 215); --color-chip: oklch(19% 0.01 250); --color-bateria: oklch(33% 0.01 250); --color-bateria-2: oklch(42% 0.012 250); --color-contato: oklch(76% 0.11 85);
+  --color-tela-preta: oklch(12% 0.01 260);
+  --color-lente-reflexo: oklch(44% 0.09 165); --color-flash: oklch(93% 0.06 85); --color-antena: oklch(30% 0.01 255);
+  --color-cobre: oklch(64% 0.12 55); --color-cobre-escuro: oklch(42% 0.09 50);
+  --color-blindagem: oklch(82% 0.008 250); --color-blindagem-2: oklch(66% 0.01 250); --color-parafuso: oklch(84% 0.03 85); --color-flex: oklch(62% 0.13 65); --color-reflexo-forte: oklch(100% 0 0 / 0.5);
+  /* Telas dos modelos por segmento, dentro do celular. */
+  --color-barb-bg: oklch(20% 0.01 60); --color-barb-ink: oklch(95% 0.02 85); --color-barb-acc: oklch(78% 0.12 80); --color-barb-card: oklch(27% 0.012 60);
+  --color-sal-bg: oklch(95% 0.025 350); --color-sal-ink: oklch(28% 0.04 350); --color-sal-acc: oklch(55% 0.15 350); --color-sal-card: oklch(99% 0.008 350);
+  --color-res-bg: oklch(96% 0.03 85); --color-res-ink: oklch(25% 0.03 40); --color-res-acc: oklch(56% 0.19 30); --color-res-card: oklch(99% 0.01 85);
+  --color-ofi-bg: oklch(24% 0.01 250); --color-ofi-ink: oklch(95% 0.005 250); --color-ofi-acc: oklch(86% 0.17 95); --color-ofi-card: oklch(31% 0.012 250);
+  --color-pet-bg: oklch(97% 0.02 200); --color-pet-acc: oklch(50% 0.12 200);
+  --color-cli-bg: oklch(98% 0.008 240); --color-cli-acc: oklch(50% 0.12 250);
+  --color-est-bg: oklch(94% 0.02 70); --color-est-acc: oklch(48% 0.08 50);
+  --color-aca-bg: oklch(18% 0.01 30); --color-aca-acc: oklch(65% 0.22 30);
+  --color-loj-bg: oklch(95% 0.02 140); --color-loj-acc: oklch(42% 0.1 150);
+  --color-esc-bg: oklch(97% 0.005 90); --color-esc-acc: oklch(38% 0.08 260);
+  --color-pet-ink: oklch(26% 0.04 230); --color-cli-ink: oklch(25% 0.03 250); --color-est-ink: oklch(28% 0.03 50); --color-aca-ink: oklch(96% 0.005 30); --color-aca-card: oklch(24% 0.012 30); --color-loj-ink: oklch(26% 0.04 150); --color-esc-ink: oklch(22% 0.02 260);
+  --color-campo: #fdfcf8;
+  --color-acao-ink-claro: oklch(99% 0.01 60);
+  --font-display: "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Roboto", sans-serif; --font-body: "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Roboto", sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 18px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 30px 60px -20px var(--color-shadow);
+  --tracking-display: -0.015em;
+}
