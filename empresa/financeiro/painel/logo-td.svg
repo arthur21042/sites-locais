@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ícone da Tolentino Digital: o TD da foto de perfil das redes sobre o fundo azul-marinho. -->
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="215" y1="325" x2="430" y2="150">
+      <stop offset="0" stop-color="#1d55e8"/>
+      <stop offset="0.45" stop-color="#2a86e2"/>
+      <stop offset="1" stop-color="#46d6e6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="#0f1525"/>
+  <svg x="9" y="14.2" width="46" height="35.6" viewBox="198 142 240 186">
+    <g fill="url(#g)">
+      <path d="M285 250.5L285 177.5L328 177.5L347.5 158.75L215 158.75L215 177.5L267.5 177.5L267.5 292L314.5 234.5L305.5 230L339.5 214.5L330.5 251.5L324.5 241L255 324L255 188.5L203.75 188.5L203.75 147.5L367.5 147.5L335 188L297.5 188L297.5 235.5Z"/>
+      <path d="M322.5 264L323 281L346 281A45.5 45.5 0 0 0 354.7 190.8L356.7 180.5A56 56 0 0 1 346 291.5L315 291.5L300 311L346 311A75.5 75.5 0 0 0 375.5 166L380 155.4A87 87 0 0 1 346 322.5L273.75 322.5Z"/>
+    </g>
+  </svg>
+</svg>

@@ -15,6 +15,8 @@ Informar quanto a empresa vendeu e quanto gastou em tokens, sem inventar nada.
 
 - `node empresa/financeiro/coletar-tokens.mjs` gera `empresa/dados/tokens.json`.
 - `empresa/dados/vendas.csv` (colunas `data,cliente,descricao,valor_brl,status`). Modelo: `empresa/financeiro/vendas.exemplo.csv`.
+- `empresa/dados/despesas.csv` (colunas `data,categoria,descricao,valor_brl`): despesas reais. Lucro = recebido menos despesas; a estimativa de tokens nunca entra no lucro. Modelo: `empresa/financeiro/despesas.exemplo.csv`.
+- `empresa/dados/leads/acompanhamento.csv`: situação das abordagens, mostrada na página Abordagens do painel.
 
 ## Saída
 

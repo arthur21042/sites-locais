@@ -36,8 +36,11 @@ Tudo que é dado do negócio fica em `empresa/dados/` (ignorado pelo git; o repo
 
 ## Painel financeiro
 
-Windows: `empresa/financeiro/abrir-painel.bat`. Qualquer sistema: `node empresa/financeiro/coletar-tokens.mjs` e depois `node empresa/financeiro/servir.mjs`, abrindo `http://127.0.0.1:3838`.
-Variáveis opcionais: `EMPRESA_PORTA` (3838), `EMPRESA_LIMITE_USD` (50), `EMPRESA_DOLAR` (5.5). O custo é estimativa, não é a fatura.
+Windows: `empresa/financeiro/abrir-painel.bat` (coleta, sobe o servidor e abre o navegador; se já estiver rodando, só abre). Qualquer sistema: `node empresa/financeiro/servir.mjs` e abrir `http://127.0.0.1:3838`. O servidor coleta os tokens ao abrir e a cada 5 minutos.
+Páginas: `/` visão geral, `/clientes`, `/vendas`, `/lucro`, `/tokens` (dia, semana, mês), `/abordagens`. A tela se atualiza sozinha a cada 30 s.
+Dados lidos de `empresa/dados/`: `vendas.csv` (modelo: `empresa/financeiro/vendas.exemplo.csv`), `despesas.csv` (modelo: `despesas.exemplo.csv`), `leads/acompanhamento.csv`, `tokens-historico.json` (histórico permanente, gerado pelo coletor) e `tokens-nuvem-*.json` (somado uma vez). Arquivo ausente aparece como "nenhum registro", nunca como número inventado; linha inválida aparece como aviso com o número da linha.
+Lucro = recebido (pago/concluído) menos despesas reais. O custo de tokens é estimativa, não é a fatura, e não entra no lucro.
+Variáveis opcionais: `EMPRESA_PORTA` (3838), `EMPRESA_LIMITE_USD` (50), `EMPRESA_DADOS_DIR` (outra pasta de dados, para testes).
 
 ## Lista de leads
 
