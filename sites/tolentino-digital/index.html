@@ -6,10 +6,22 @@
   <meta name="description" content="Site de uma página com horário, mapa e botão de WhatsApp. Veja 10 modelos: barbearia, salão, restaurante, oficina, pet shop, clínica, estética, academia, loja e escritório. Amostra grátis antes de decidir. A partir de R$ 597.">
   <meta name="google-site-verification" content="cOUREGi9db4dsgFNpZgfuuSIwavSFUQRQXoFQfBykqc">
   <link rel="canonical" href="https://tolentino-digital.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tolentino Digital">
+  <meta property="og:title" content="Tolentino Digital, sites de uma página para negócios locais">
+  <meta property="og:description" content="Site de uma página com horário, mapa e botão de WhatsApp. Veja 10 modelos: barbearia, salão, restaurante, oficina, pet shop, clínica, estética, academia, loja e escritório. Amostra grátis antes de decidir. R$ 597, pagamento único.">
+  <meta property="og:url" content="https://tolentino-digital.pages.dev/">
+  <meta property="og:image" content="https://tolentino-digital.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tolentino Digital: seu negócio inteiro em uma página. Site com horário, mapa e WhatsApp, amostra grátis antes de pagar. R$ 597, pagamento único.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo-td.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css?v=4">
   <link rel="stylesheet" href="base.css?v=4">
   <link rel="stylesheet" href="style.css?v=4">
+  <noscript><style>.slide-tela > iframe[data-src], .slide-ativar { display: none; }</style></noscript>
   <script>
     // sempre começa do topo, ao abrir ou atualizar (o navegador não lembra a rolagem nem o #trecho)
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -23,6 +35,8 @@
       document.documentElement.classList.add('show-on');
       // entrada: tela preta, a logo é desenhada e a câmera entra no D (menos quando a pessoa volta de uma demonstração)
       if (!/\/demos\//.test(document.referrer)) document.documentElement.classList.add('entrada-on');
+      // rede de segurança: se o script do fim da página falhar, a entrada não prende o topo
+      setTimeout(() => document.documentElement.classList.remove('entrada-on', 'entrada-pulou'), 9000);
     }
   </script>
   <script src="movimento.js?v=4" defer></script>
@@ -134,6 +148,7 @@
         <article class="slide ativo" data-slide aria-label="Barbearia: Navalha &amp; Co.">
           <div class="slide-tela">
             <iframe data-src="demos/barbearia.html" title="Site de demonstração: Barbearia, Navalha &amp; Co." loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/barbearia.html" title="Site de demonstração: Barbearia, Navalha &amp; Co." loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Barbearia"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Barbearia</strong><small>Navalha &amp; Co.</small><a href="demos/barbearia.html">Abrir em tela cheia</a></div>
@@ -141,6 +156,7 @@
         <article class="slide" data-slide aria-label="Salão de beleza: Studio Lírio">
           <div class="slide-tela">
             <iframe data-src="demos/salao.html" title="Site de demonstração: Salão de beleza, Studio Lírio" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/salao.html" title="Site de demonstração: Salão de beleza, Studio Lírio" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Salão de beleza"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Salão de beleza</strong><small>Studio Lírio</small><a href="demos/salao.html">Abrir em tela cheia</a></div>
@@ -148,6 +164,7 @@
         <article class="slide" data-slide aria-label="Restaurante e marmitaria: Cantina Dona Rosa">
           <div class="slide-tela">
             <iframe data-src="demos/restaurante.html" title="Site de demonstração: Restaurante e marmitaria, Cantina Dona Rosa" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/restaurante.html" title="Site de demonstração: Restaurante e marmitaria, Cantina Dona Rosa" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Restaurante e marmitaria"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Restaurante e marmitaria</strong><small>Cantina Dona Rosa</small><a href="demos/restaurante.html">Abrir em tela cheia</a></div>
@@ -155,6 +172,7 @@
         <article class="slide" data-slide aria-label="Oficina mecânica: Garagem Torque">
           <div class="slide-tela">
             <iframe data-src="demos/oficina.html" title="Site de demonstração: Oficina mecânica, Garagem Torque" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/oficina.html" title="Site de demonstração: Oficina mecânica, Garagem Torque" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Oficina mecânica"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Oficina mecânica</strong><small>Garagem Torque</small><a href="demos/oficina.html">Abrir em tela cheia</a></div>
@@ -162,6 +180,7 @@
         <article class="slide" data-slide aria-label="Pet shop: Patas &amp; Banho">
           <div class="slide-tela">
             <iframe data-src="demos/petshop.html" title="Site de demonstração: Pet shop, Patas &amp; Banho" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/petshop.html" title="Site de demonstração: Pet shop, Patas &amp; Banho" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Pet shop"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Pet shop</strong><small>Patas &amp; Banho</small><a href="demos/petshop.html">Abrir em tela cheia</a></div>
@@ -169,6 +188,7 @@
         <article class="slide" data-slide aria-label="Clínica odontológica: Odonto Vale">
           <div class="slide-tela">
             <iframe data-src="demos/clinica.html" title="Site de demonstração: Clínica odontológica, Odonto Vale" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/clinica.html" title="Site de demonstração: Clínica odontológica, Odonto Vale" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Clínica odontológica"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Clínica odontológica</strong><small>Odonto Vale</small><a href="demos/clinica.html">Abrir em tela cheia</a></div>
@@ -176,6 +196,7 @@
         <article class="slide" data-slide aria-label="Estética: Aurora Estética">
           <div class="slide-tela">
             <iframe data-src="demos/estetica.html" title="Site de demonstração: Estética, Aurora Estética" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/estetica.html" title="Site de demonstração: Estética, Aurora Estética" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Estética"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Estética</strong><small>Aurora Estética</small><a href="demos/estetica.html">Abrir em tela cheia</a></div>
@@ -183,6 +204,7 @@
         <article class="slide" data-slide aria-label="Academia e personal: Studio Forja">
           <div class="slide-tela">
             <iframe data-src="demos/academia.html" title="Site de demonstração: Academia e personal, Studio Forja" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/academia.html" title="Site de demonstração: Academia e personal, Studio Forja" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Academia e personal"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Academia e personal</strong><small>Studio Forja</small><a href="demos/academia.html">Abrir em tela cheia</a></div>
@@ -190,6 +212,7 @@
         <article class="slide" data-slide aria-label="Loja de bairro: Empório Graúna">
           <div class="slide-tela">
             <iframe data-src="demos/loja.html" title="Site de demonstração: Loja de bairro, Empório Graúna" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/loja.html" title="Site de demonstração: Loja de bairro, Empório Graúna" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Loja de bairro"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Loja de bairro</strong><small>Empório Graúna</small><a href="demos/loja.html">Abrir em tela cheia</a></div>
@@ -197,6 +220,7 @@
         <article class="slide" data-slide aria-label="Contabilidade e escritório: Prado Contabilidade">
           <div class="slide-tela">
             <iframe data-src="demos/escritorio.html" title="Site de demonstração: Contabilidade e escritório, Prado Contabilidade" loading="lazy" tabindex="-1"></iframe>
+            <noscript><iframe src="demos/escritorio.html" title="Site de demonstração: Contabilidade e escritório, Prado Contabilidade" loading="lazy"></iframe></noscript>
             <button class="slide-ativar" type="button" aria-label="Navegar no site de demonstração: Contabilidade e escritório"><span>Clique para navegar no site</span></button>
           </div>
           <div class="slide-legenda"><strong>Contabilidade e escritório</strong><small>Prado Contabilidade</small><a href="demos/escritorio.html">Abrir em tela cheia</a></div>
@@ -228,7 +252,7 @@
         <h2 id="como-titulo">Do primeiro oi ao site no ar.</h2>
         <ol class="passos">
           <li><span class="passo-n">1</span><div><h3>Você me conta do seu negócio</h3><p>Nome, serviços e horário, por mensagem. Se tiver fotos, melhor.</p></div></li>
-          <li><span class="passo-n">2</span><div><h3>Eu monto a amostra grátis</h3><p>Você abre o link e vê o seu site pronto no celular, antes de pagar qualquer coisa.</p></div></li>
+          <li><span class="passo-n">2</span><div><h3>Eu monto a amostra grátis</h3><p>Em até 24 horas você abre o link e vê o seu site pronto no celular, antes de pagar qualquer coisa.</p></div></li>
           <li><span class="passo-n">3</span><div><h3>Aprovou, vai ao ar</h3><p>Pagamento único no Pix. Em até 24 horas o site está publicado.</p></div></li>
         </ol>
       </div>
@@ -273,13 +297,25 @@
           <div class="extras-grade">
             <article class="extra">
               <h4>Manutenção mensal</h4>
-              <p class="extra-valor num">R$ 49<small>/mês</small></p>
+              <p class="extra-valor num">R$ 79<small>/mês</small></p>
               <p class="extra-desc">Você manda uma mensagem e eu atualizo. O site nunca fica desatualizado.</p>
               <ul class="extra-lista">
+                <li>Até 2 alterações por mês (foto, texto, preço ou horário)</li>
                 <li>Horário, preços e serviços sempre em dia</li>
                 <li>Fotos novas e promoções quando você quiser</li>
                 <li>Feriados e avisos colocados na hora</li>
                 <li>Site no ar e funcionando, sem você se preocupar</li>
+                <li>Hospedagem inclusa</li>
+              </ul>
+            </article>
+            <article class="extra">
+              <h4>Hospedagem</h4>
+              <p class="extra-valor num">R$ 119<small>/ano</small></p>
+              <p class="extra-desc">O que mantém o seu site no ar, com cadeado de segurança. Menos de R$ 10 por mês.</p>
+              <ul class="extra-lista">
+                <li>Site no ar 24 horas</li>
+                <li>Cadeado de segurança (https)</li>
+                <li>Grátis para quem assina a manutenção</li>
               </ul>
             </article>
             <article class="extra">
@@ -294,7 +330,7 @@
               </ul>
             </article>
           </div>
-          <p class="extras-nota">Os dois são opcionais. O site funciona sem eles.</p>
+          <p class="extras-nota">Manutenção e domínio são opcionais. A hospedagem é R$ 119 por ano, ou já vem inclusa na manutenção.</p>
         </div>
       </div>
     </section>
@@ -312,7 +348,7 @@
         </details>
         <details>
           <summary>Quanto tempo demora?</summary>
-          <p>A amostra sai em poucos dias. Depois que você aprova, o site fica no ar em até 24 horas.</p>
+          <p>A amostra sai em até 24 horas. Depois que você aprova, o site fica no ar em até 24 horas.</p>
         </details>
         <details>
           <summary>O domínio fica no meu nome?</summary>
@@ -324,7 +360,11 @@
         </details>
         <details>
           <summary>Posso mudar o horário ou os preços depois?</summary>
-          <p>Pode. Com a manutenção de R$ 49 por mês, eu atualizo sempre que precisar.</p>
+          <p>Pode. Com a manutenção de R$ 79 por mês, eu faço até 2 alterações por mês, e a hospedagem já vem inclusa.</p>
+        </details>
+        <details>
+          <summary>Tem mensalidade obrigatória?</summary>
+          <p>Não. O site é R$ 597, pagamento único. Para ficar no ar, a hospedagem é R$ 119 por ano. A manutenção mensal é opcional e já inclui a hospedagem.</p>
         </details>
       </div>
     </section>
