@@ -81,5 +81,9 @@ Por quê: DMs automatizadas violam os termos da Meta e levam ao banimento da con
     `setx EMPRESA_JARVIS_TOKEN ([guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N"))`
   - Na hora de conectar, mande o código do Jarvis (ou diga onde ele está), nunca o valor da chave. A conexão lê a chave da variável de ambiente.
   - Se a chave aparecer num arquivo, num commit ou numa mensagem, gere outra.
-- **Habblaud:** site só de visualização, onde a empresa "fica" e dá para ver os agentes trabalhando. Não envia comandos aos agentes. Para mostrar o que está acontecendo, vai precisar de um registro de eventos dos setores (quem começou o quê, quando terminou). Como os dados de lá vêm de `empresa/dados/`, o site não pode ser público sem filtrar leads, vendas e mensagens.
+- **Habblaud** (github.com/marmottajr/habblaud): escritório visual onde dá para ver os agentes trabalhando. O usuário escolheu a versão **completa**, que também aprova permissões e manda mensagens aos agentes pelo navegador. Ela roda no notebook do usuário (WSL + Docker), não neste repositório. Riscos conhecidos (revisão de 17/12/2026, v1.0.11):
+  - A API em `localhost:4747` não tem senha. Qualquer programa do notebook pode aprovar um pedido de permissão ou mandar mensagem a um agente.
+  - Mostra as conversas inteiras de todos os projetos. As chaves só são mascaradas por aproximação.
+  - Manter `HABBLAUD_BIND=127.0.0.1` (padrão) e `HABBLAUD_WORLD=0`. Nunca rodar `npm run remote:setup` sem revisar.
+  - Desinstalar: `npm run mod:uninstall`, `npm run codex:uninstall` e `npm run docker:down`.
 - **Integração de pagamento/vendas:** vendas são registradas à mão em `vendas.csv`.
