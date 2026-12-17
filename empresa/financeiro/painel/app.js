@@ -69,8 +69,10 @@ function torres(cfg) {
   det.append(h('summary', '', 'Ver como tabela'), h('div', 'tabela', null, [tb]));
   fig.append(det);
 
+  fig._id = cfg.id; fig._vals = cfg.series.map((s) => s.valores); fig._ncats = cfg.cats.length; fig._fmtLab = cfg.inteiro ? (x) => curto(Math.round(x)) : curto; fig._barras = [];
   fig._desenhar = () => {
     cx.querySelector('svg')?.remove();
+    fig._barras = [];
     const W = Math.max(260, Math.floor(cx.clientWidth) || 600), H = cfg.altura || 250;
     const todos = cfg.series.flatMap((s) => s.valores);
     const tk = escala(Math.min(0, ...todos), Math.max(0, ...todos), cfg.inteiro);
@@ -79,6 +81,11 @@ function torres(cfg) {
     const pw = W - esq - dir, ph = H - top - base, n = cfg.cats.length, slot = pw / n;
     const y = (v) => top + ((dmax - v) / (dmax - dmin)) * ph;
     const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': cfg.titulo });
+    const idP = `cp-${cfg.id}-p`, idN = `cp-${cfg.id}-n`;
+    const cpP = sv('clipPath', { id: idP }), cpN = sv('clipPath', { id: idN });
+    cpP.append(sv('rect', { x: esq, y: top, width: pw, height: y(0) - top }));
+    cpN.append(sv('rect', { x: esq, y: y(0), width: pw, height: top + ph - y(0) }));
+    svg.append(cpP, cpN);
     for (const t of tk) {
       svg.append(sv('line', { class: t === 0 ? 'zero' : 'grade', x1: esq, x2: W - dir, y1: y(t), y2: y(t) }));
       svg.append(sv('text', { x: esq - 6, y: y(t) + 4, 'text-anchor': 'end' }, curto(t)));
@@ -95,10 +102,16 @@ function torres(cfg) {
         const v = s.valores[i];
         if (!v) return;
         const bx = cxm - larg / 2 + j * (bw + 2), alt = Math.max(2, (Math.abs(v) / (dmax - dmin)) * ph);
-        g.append(sv('path', { class: 'barra ' + s.cls, d: barra(bx, y(0), bw, alt, v > 0) }));
+        const clip = sv('g', { 'clip-path': `url(#${v > 0 ? idP : idN})` });
+        const p = sv('path', { class: 'barra ' + s.cls + (v < 0 ? ' neg' : ''), d: barra(bx, y(0), bw, alt, v > 0) });
+        clip.append(p); g.append(clip);
+        const onda = sv('line', { class: 'onda', x1: bx - 10, x2: bx + bw + 10, y1: y(0), y2: y(0) });
+        g.append(onda);
+        const o = { p, onda, lab: null, v, i, j, alt, cima: v > 0, y0: y(0), top };
+        fig._barras.push(o);
         const txt = curto(v);
         if (txt === '0' || txt === '-0') return;
-        if (txt.length * 6.8 <= (ns === 1 ? slot - 2 : bw + 4)) g.append(sv('text', { class: 'val', x: bx + bw / 2, y: v > 0 ? y(0) - alt - 5 : y(0) + alt + 14, 'text-anchor': 'middle', 'aria-hidden': 'true' }, txt));
+        if (txt.length * 6.8 <= (ns === 1 ? slot - 2 : bw + 4)) { o.lab = sv('text', { class: 'val', x: bx + bw / 2, y: v > 0 ? y(0) - alt - 5 : y(0) + alt + 14, 'text-anchor': 'middle', 'aria-hidden': 'true' }, txt); g.append(o.lab); }
       });
       if (i % k === 0) svg.append(sv('text', { x: cxm, y: H - 6, 'text-anchor': 'middle', 'aria-hidden': 'true' }, c.rotulo));
       const mostrar = () => {
@@ -222,8 +235,8 @@ const PAGINAS = {
     const campo = estado.ver === 'novos' ? 'novos' : 'total';
     const botoes = (par, atual, itens, fn) => h('div', 'seg', null, itens.map(([k, tx]) => { const b = h('button', '', tx); b.type = 'button'; b.dataset.k = par + k; b.setAttribute('aria-pressed', String(atual === k)); b.addEventListener('click', () => fn(k)); return b; }));
     o.push(h('div', 'controles', null, [
-      botoes('gran-', estado.gran, [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']], (k) => { estado.gran = k; guardar('tokGran', k); redesenhar(); }),
-      botoes('ver-', estado.ver, [['novos', 'Tokens novos'], ['total', 'Total com cache relido']], (k) => { estado.ver = k; guardar('tokVer', k); redesenhar(); }),
+      botoes('gran-', estado.gran, [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']], (k) => { estado.gran = k; guardar('tokGran', k); trocar(false); }),
+      botoes('ver-', estado.ver, [['novos', 'Tokens novos'], ['total', 'Total com cache relido']], (k) => { estado.ver = k; guardar('tokVer', k); trocar(false); }),
     ]));
     const cats = serie.map((b) => ({ rotulo: rot(b.chave), titulo: tit(b.chave), extras: [`Cache relido: ${num(b.cache)}`, `Total com cache: ${num(b.total)}`, `Custo: ${usd(b.usd)} (estimativa)`] }));
     const nomeVer = estado.ver === 'novos' ? 'Tokens novos' : 'Total com cache relido';
@@ -257,47 +270,200 @@ const PAGINAS = {
   }, avisos: (d) => d.abordagens.avisos },
 };
 
-// ---------- montagem ----------
-const caminho = location.pathname.replace(/\/+$/, '') || '/';
-const pag = PAGINAS[caminho] || PAGINAS['/'];
-document.title = pag.titulo + ' | Painel Tolentino Digital';
-document.querySelectorAll('nav a').forEach((a) => { if (new URL(a.href).pathname === caminho) a.setAttribute('aria-current', 'page'); });
-document.getElementById("titulo").textContent = pag.titulo;
-document.getElementById('sub').textContent = pag.sub;
+// ---------- movimento (Web Animations API; só transform, opacity, filter) ----------
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+const anims = new Set(), finais = new Set();
+function anim(el, kf, opt) {
+  if (RM || !el || !el.animate) return null;
+  const a = el.animate(kf, { fill: 'backwards', easing: EASE, ...opt });
+  anims.add(a);
+  if (!opt || opt.fill !== 'forwards') { const fim = () => anims.delete(a); a.finished.then(fim, fim); } // as de saída ficam até o pararTudo()
+  return a;
+}
+// Cancelar devolve tudo ao estado final (o conteúdo é visível por padrão).
+function pararTudo() {
+  for (const a of [...anims]) a.cancel();
+  anims.clear();
+  for (const f of [...finais]) f();
+}
+// Contagem do valor; termina sempre no valor final (também se a aba ficar oculta).
+function contar(el, de, ate, dur, atraso, fmt) {
+  if (RM || !el) return;
+  let vivo = true;
+  const fim = () => { if (!vivo) return; vivo = false; finais.delete(fim); el.textContent = fmt(ate); };
+  finais.add(fim);
+  el.textContent = fmt(de);
+  const t0 = performance.now() + atraso;
+  const passo = (t) => {
+    if (!vivo) return;
+    const p = Math.min(1, Math.max(0, (t - t0) / dur));
+    el.textContent = fmt(de + (ate - de) * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(passo); else fim();
+  };
+  requestAnimationFrame(passo);
+  setTimeout(fim, atraso + dur + 150);
+}
+const queda = (el, atraso, dur = 420, dist = 28) => anim(el, [{ opacity: 0, transform: `translateY(${-dist}px)` }, { opacity: 1, transform: 'none' }], { delay: atraso, duration: dur });
 
-function redesenhar() {
-  if (!dados) return;
+// A torre despenca do topo até a linha zero, assenta com um único amortecimento e abre uma onda na base.
+function quedaTorres(fig, base) {
+  const n = fig._ncats, passo = Math.min(45, 330 / Math.max(1, n - 1)), dur = 360;
+  for (const o of fig._barras) {
+    const ini = base + o.i * passo, d = o.cima ? o.y0 - o.top : o.alt;
+    anim(o.p, [
+      { transform: `translateY(${-d}px) scaleY(1)`, offset: 0, easing: 'cubic-bezier(0.55, 0, 0.9, 0.55)' },
+      { transform: 'translateY(0) scaleY(1)', offset: 0.7 },
+      { transform: 'translateY(0) scaleY(0.94)', offset: 0.82, easing: 'ease-out' },
+      { transform: 'translateY(0) scaleY(1)', offset: 1 },
+    ], { delay: ini, duration: dur, easing: 'linear' });
+    anim(o.onda, [{ transform: 'scaleX(0.2)', opacity: 0.55 }, { transform: 'scaleX(1.4)', opacity: 0 }], { delay: ini + dur * 0.7, duration: 320, fill: 'none', easing: 'ease-out' });
+    if (o.lab) {
+      anim(o.lab, [{ opacity: 0 }, { opacity: 1 }], { delay: ini + dur * 0.7, duration: 240 });
+      contar(o.lab, 0, o.v, 380, ini + dur * 0.7, fig._fmtLab);
+    }
+  }
+}
+// Só o que mudou desliza do valor antigo ao novo.
+function mudancas(fig, antigos) {
+  for (const o of fig._barras) {
+    const v0 = antigos && antigos[o.j] ? antigos[o.j][o.i] || 0 : 0;
+    if (v0 === o.v) continue;
+    const r = v0 && Math.sign(v0) === Math.sign(o.v) ? Math.abs(v0) / Math.abs(o.v) : 0;
+    anim(o.p, [{ transform: `scaleY(${r})` }, { transform: 'scaleY(1)' }], { duration: 520, fill: 'none' });
+    if (o.lab) contar(o.lab, v0, o.v, 520, 0, fig._fmtLab);
+  }
+}
+
+function entrada(comTitulo) {
+  if (RM) return;
+  const T = document.getElementById('titulo'), P = document.getElementById('pagina');
+  if (comTitulo) {
+    T.querySelectorAll('.pal').forEach((w, i) => anim(w, [{ opacity: 0, transform: 'translateY(-34px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { delay: i * 70, duration: 420 }));
+    queda(document.getElementById('sub'), 160, 380, 16);
+  }
+  queda(document.getElementById('avisos'), 140, 380, 20);
+  let f = 0;
+  for (const el of P.children) {
+    if (el.classList.contains('kpis')) {
+      const tops = [];
+      [...el.children].forEach((k, i) => {
+        if (!tops.includes(k.offsetTop)) tops.push(k.offsetTop);
+        const col = [...el.children].filter((x) => x.offsetTop === k.offsetTop).indexOf(k);
+        queda(k, 120 + (tops.indexOf(k.offsetTop) + col) * 70, 380, 26);
+      });
+    } else if (el.classList.contains('graficos')) {
+      for (const fig of el.children) { const at = 200 + f * 70; f++; queda(fig, at, 380, 30); if (fig._barras) quedaTorres(fig, at + 100); }
+    } else if (!el.querySelector('.tabela.ls') && !el.classList.contains('tabela')) queda(el, 260, 380, 22);
+  }
+  P.querySelectorAll('.tabela.ls').forEach((t) => {
+    t.querySelectorAll('tbody tr').forEach((r, i) => anim(r, [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { delay: 420 + Math.min(i, 11) * 28, duration: 320 }));
+    queda(t.parentElement !== P ? t.parentElement.querySelector('.nota') : null, 600, 300, 12);
+  });
+}
+function saida(comTitulo) {
+  if (RM) return Promise.resolve();
+  pararTudo();
+  const alvos = [...(comTitulo ? [document.getElementById('titulo'), document.getElementById('sub')] : []), document.getElementById('avisos'), ...document.getElementById('pagina').children];
+  const ps = alvos.map((el, i) => anim(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(36px)' }], { delay: Math.min(i, 6) * 25, duration: 200, fill: 'forwards', easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' }).finished.catch(() => {}));
+  return Promise.race([Promise.all(ps), new Promise((ok) => setTimeout(ok, 700))]);
+}
+
+// ---------- rota, montagem e atualização ----------
+const norm = (p) => p.replace(/\/+$/, '') || '/';
+let rotaAtual = norm(location.pathname), trocando = false, pendTitulo = false, ultimaChave = '';
+const $ = (id) => document.getElementById(id);
+const marcarMenu = () => document.querySelectorAll('nav a').forEach((a) => { if (norm(new URL(a.href).pathname) === rotaAtual) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+function definirRota(p) {
+  rotaAtual = norm(p);
+  document.title = (PAGINAS[rotaAtual] || PAGINAS['/']).titulo + ' | Painel Tolentino Digital';
+  marcarMenu();
+}
+function cabecalho() {
+  const pag = PAGINAS[rotaAtual] || PAGINAS['/'];
+  const T = $('titulo');
+  const pal = pag.titulo.split(' ');
+  T.replaceChildren(...pal.flatMap((w, i) => [...(i ? [document.createTextNode(' ')] : []), h('span', 'pal', w)]));
+  $('sub').textContent = pag.sub;
+}
+function renderizar() {
+  const pag = PAGINAS[rotaAtual] || PAGINAS['/'];
   const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
-  const alvo = document.getElementById('pagina');
+  const alvo = $('pagina');
   const frag = document.createDocumentFragment();
   for (const n of pag.desenhar(dados)) if (n) frag.append(n);
   alvo.replaceChildren(frag);
   const av = avisos(pag.avisos(dados));
-  document.getElementById('avisos').replaceChildren(...(av ? [av] : []));
+  $('avisos').replaceChildren(...(av ? [av] : []));
   alvo.querySelectorAll('figure').forEach((f) => f._desenhar());
   if (foco) { const e = [...alvo.querySelectorAll('[data-k]')].find((x) => x.dataset.k === foco); if (e && e.focus) e.focus({ preventScroll: true }); }
 }
+// Troca de página ou de Dia/Semana/Mês: o antigo escoa para baixo e o novo cai de cima. Cliques rápidos se juntam.
+async function trocar(comTitulo) {
+  pendTitulo = pendTitulo || comTitulo;
+  if (trocando || !dados) return;
+  trocando = true;
+  try {
+    await saida(pendTitulo);
+    const ct = pendTitulo; pendTitulo = false;
+    const focoBotao = !ct && document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+    if (ct) cabecalho();
+    renderizar();
+    pararTudo();
+    if (ct) { window.scrollTo(0, 0); $('titulo').tabIndex = -1; $('titulo').focus({ preventScroll: true }); }
+    else if (focoBotao) { const e = document.querySelector(`[data-k="${focoBotao}"]`); if (e) e.focus({ preventScroll: true }); }
+    entrada(ct);
+  } finally { trocando = false; }
+}
+document.querySelector('nav').addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const p = norm(new URL(a.href).pathname);
+  if (p === rotaAtual) return;
+  history.pushState(null, '', p);
+  definirRota(p);
+  trocar(true);
+});
+addEventListener('popstate', () => { definirRota(location.pathname); trocar(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pararTudo(); });
+
+function aplicarMudancas() {
+  pararTudo();
+  const antigos = new Map([...document.querySelectorAll('#pagina figure')].map((f) => [f._id, f._vals]));
+  const kv = new Map([...document.querySelectorAll('#pagina .kpi')].map((k) => [k.querySelector('.r').textContent, k.querySelector('.v').textContent]));
+  renderizar();
+  document.querySelectorAll('#pagina figure').forEach((f) => mudancas(f, antigos.get(f._id)));
+  document.querySelectorAll('#pagina .kpi').forEach((k) => {
+    const v = k.querySelector('.v'), antes = kv.get(k.querySelector('.r').textContent);
+    if (antes !== undefined && antes !== v.textContent) anim(v, [{ opacity: 0.3, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, fill: 'none' });
+  });
+}
 
 async function atualizar() {
-  const rel = document.getElementById('atualizado');
+  const rel = $('atualizado');
   try {
     const r = await fetch('/dados.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('http ' + r.status);
-    const txt = await r.text();
-    if (txt !== ultimoTexto) {
-      const novo = JSON.parse(txt);
-      ultimoTexto = txt; dados = novo;
-      redesenhar();
+    const bruto = JSON.parse(await r.text());
+    const c = structuredClone(bruto); delete c.geradoEm; if (c.tokens) delete c.tokens.atualizadoEm;
+    const chave = JSON.stringify(c);
+    if (chave !== ultimaChave) {
+      const primeira = !dados;
+      ultimaChave = chave; dados = bruto;
+      if (primeira) { cabecalho(); renderizar(); entrada(true); }
+      else if (!trocando) aplicarMudancas();
     }
     rel.textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR') + '; renova sozinho a cada 30 segundos.';
   } catch {
     rel.textContent = 'Não consegui atualizar agora; mostrando os últimos dados. Tentando de novo em 30 segundos.';
   }
 }
+definirRota(location.pathname);
 atualizar();
 setInterval(atualizar, 30000);
 let largura = 0;
 new ResizeObserver(() => {
-  const w = document.getElementById('pagina').clientWidth;
-  if (w !== largura) { largura = w; document.querySelectorAll('figure').forEach((f) => f._desenhar && f._desenhar()); }
-}).observe(document.getElementById('pagina'));
+  const w = $('pagina').clientWidth;
+  if (w !== largura) { largura = w; if (!anims.size) document.querySelectorAll('figure').forEach((f) => f._desenhar && f._desenhar()); }
+}).observe($('pagina'));
