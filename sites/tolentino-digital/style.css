@@ -246,24 +246,24 @@
 .entrada { display: none; }
 html.entrada-on { scrollbar-width: none; }
 html.entrada-on::-webkit-scrollbar { display: none; }
-.entrada-on .entrada { display: block; position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 100); overflow: hidden; cursor: pointer; animation: entrada-some 0s linear 1.05s forwards; }
+.entrada-on .entrada { display: block; position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 100); overflow: hidden; cursor: pointer; animation: entrada-some 0s linear 3.95s forwards; }
 /* a cena tem o tamanho da logo completa; o ponto fixo do zoom é o miolo do D */
-.entrada-cena { position: absolute; left: 50%; top: 50%; width: min(78vw, 64vmin, 540px); aspect-ratio: 340 / 300; translate: -50% -50%; transform-origin: 61.76% 35%; animation: entrada-zoom 0.45s cubic-bezier(0.7, 0, 0.2, 1) 0.6s both; will-change: scale; }
+.entrada-cena { position: absolute; left: 50%; top: 50%; width: min(78vw, 64vmin, 540px); aspect-ratio: 340 / 300; translate: -50% -50%; transform-origin: 61.76% 35%; animation: entrada-zoom 1.15s cubic-bezier(0.7, 0, 0.2, 1) 2.7s both; will-change: scale; }
 /* o miolo do D: um círculo preto cuja sombra pinta a tela toda; quando ele fica transparente, o site aparece lá dentro */
-.entrada-furo { position: absolute; left: 61.76%; top: 35%; width: 17.06%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--color-preto); box-shadow: 0 0 0 200vmax var(--color-preto); animation: entrada-furo 0.15s ease 0.58s both; }
+.entrada-furo { position: absolute; left: 61.76%; top: 35%; width: 17.06%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--color-preto); box-shadow: 0 0 0 200vmax var(--color-preto); animation: entrada-furo 0.5s ease 2.6s both; }
 .entrada-logo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* o T e o D: primeiro o contorno é desenhado, depois o degradê preenche */
-.entrada-forma path { fill: url(#td-grad); fill-opacity: 0; stroke: var(--color-logo-ciano); stroke-width: 1.6; stroke-linejoin: miter; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 5px var(--color-logo-luz)); animation: entrada-traco 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0s forwards, entrada-enche 0.2s ease 0.28s forwards; }
-.entrada-forma .forma-d { animation-delay: 0.08s, 0.33s; }
-.entrada-reflexo { stroke: var(--color-logo-reflexo); opacity: 0; animation: entrada-aparece 0.15s ease 0.38s forwards; }
+.entrada-forma path { fill: url(#td-grad); fill-opacity: 0; stroke: var(--color-logo-ciano); stroke-width: 1.6; stroke-linejoin: miter; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 5px var(--color-logo-luz)); animation: entrada-traco 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards, entrada-enche 0.6s ease 1.1s forwards; }
+.entrada-forma .forma-d { animation-delay: 0.45s, 1.25s; }
+.entrada-reflexo { stroke: var(--color-logo-reflexo); opacity: 0; animation: entrada-aparece 0.5s ease 1.3s forwards; }
 /* as letras são escritas uma a uma */
-.entrada-letras path, .entrada-letras circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: entrada-traco 0.2s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
-.entrada-letras .letras-1 > * { stroke: var(--color-logo-texto); animation-delay: calc(0.15s + var(--l, 0) * 15ms); }
+.entrada-letras path, .entrada-letras circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: entrada-traco 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.entrada-letras .letras-1 > * { stroke: var(--color-logo-texto); animation-delay: calc(1s + var(--l, 0) * 70ms); }
 .entrada-letras .letras-1 > :nth-child(2) { --l: 1; } .entrada-letras .letras-1 > :nth-child(3) { --l: 2; } .entrada-letras .letras-1 > :nth-child(4) { --l: 3; } .entrada-letras .letras-1 > :nth-child(5) { --l: 4; }
 .entrada-letras .letras-1 > :nth-child(6) { --l: 5; } .entrada-letras .letras-1 > :nth-child(7) { --l: 6; } .entrada-letras .letras-1 > :nth-child(8) { --l: 7; } .entrada-letras .letras-1 > :nth-child(9) { --l: 8; }
-.entrada-letras .letras-2 { stroke: var(--color-logo-digital); animation-duration: 0.25s; animation-delay: 0.25s; }
-.entrada-letras { animation: entrada-some-opac 0.08s ease 0.5s forwards; }
-.entrada-nome-final { opacity: 0; animation: entrada-aparece 0.08s ease 0.5s forwards, entrada-some-opac 0.1s ease 0.58s forwards; }
+.entrada-letras .letras-2 { stroke: var(--color-logo-digital); animation-duration: 0.9s; animation-delay: 1.45s; }
+.entrada-letras { animation: entrada-some-opac 0.2s ease 2.15s forwards; }
+.entrada-nome-final { opacity: 0; animation: entrada-aparece 0.2s ease 2.15s forwards, entrada-some-opac 0.3s ease 2.55s forwards; }
 @keyframes entrada-traco { to { stroke-dashoffset: 0; } }
 @keyframes entrada-enche { to { fill-opacity: 1; stroke-opacity: 0.35; } }
 @keyframes entrada-aparece { to { opacity: 1; } }
@@ -276,10 +276,10 @@ html.entrada-on::-webkit-scrollbar { display: none; }
 .entrada-pulou { --cachoeira: 0s; }
 
 /* ---------- cachoeira: o topo cai peça por peça depois da entrada ---------- */
-.entrada-on .gota { display: inline-block; animation: cachoeira 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; animation-delay: calc(var(--cachoeira, 0.75s) + var(--c, 0) * 12ms); }
+.entrada-on .gota { display: inline-block; animation: cachoeira 0.95s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; animation-delay: calc(var(--cachoeira, 3.2s) + var(--c, 0) * 65ms); }
 .entrada-on .hero-frase.gota, .entrada-on .modelos-topo > .gota { display: block; }
 .entrada-on .hero-acoes > .gota, .entrada-on .marca.gota, .entrada-on .nav .botao.gota { display: inline-flex; }
-.entrada-on .abre-emblema.gota { display: grid; animation-name: cachoeira-emblema; animation-duration: 0.5s; }
+.entrada-on .abre-emblema.gota { display: grid; animation-name: cachoeira-emblema; animation-duration: 1.3s; }
 @keyframes cachoeira { 0% { opacity: 0; translate: 0 -70px; filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; translate: 0 0; filter: blur(0); } }
 @keyframes cachoeira-emblema { 0% { opacity: 0; translate: 0 -120px; scale: 0.8; filter: blur(10px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); } }
 

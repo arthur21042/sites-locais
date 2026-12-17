@@ -20,7 +20,7 @@
   <link rel="icon" href="logo-td.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css?v=4">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <noscript><style>.slide-tela > iframe[data-src], .slide-ativar { display: none; }</style></noscript>
   <script>
     // sempre começa do topo, ao abrir ou atualizar (o navegador não lembra a rolagem nem o #trecho)
@@ -36,7 +36,7 @@
       // entrada: tela preta, a logo é desenhada e a câmera entra no D (menos quando a pessoa volta de uma demonstração)
       if (!/\/demos\//.test(document.referrer)) document.documentElement.classList.add('entrada-on');
       // rede de segurança: se o script do fim da página falhar, a entrada não prende o topo
-      setTimeout(() => document.documentElement.classList.remove('entrada-on', 'entrada-pulou'), 3000);
+      setTimeout(() => document.documentElement.classList.remove('entrada-on', 'entrada-pulou'), 9000);
     }
   </script>
   <script src="movimento.js?v=4" defer></script>
@@ -457,9 +457,9 @@
       gotas.forEach((g, i) => { g.classList.add('gota'); g.style.setProperty('--c', i); });
       const fecha = () => raiz.classList.add('entrada-pulou');
       const fim = () => raiz.classList.remove('entrada-on', 'entrada-pulou');
-      setTimeout(fim, 1800);
-      document.querySelector('.entrada').addEventListener('click', () => { fecha(); setTimeout(fim, 900); });
-      addEventListener('keydown', () => { fecha(); setTimeout(fim, 900); }, { once: true });
+      setTimeout(fim, 6600);
+      document.querySelector('.entrada').addEventListener('click', () => { fecha(); setTimeout(fim, 2200); });
+      addEventListener('keydown', () => { fecha(); setTimeout(fim, 2200); }, { once: true });
     }
 
     /* elementos que reagem à rolagem: recebem --p de 0 (entrando) a 1 (saindo) */
